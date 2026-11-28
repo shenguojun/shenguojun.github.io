@@ -160,7 +160,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
-<meta name="generator" content="Hugo 0.163.3">
+<meta name="generator" content="Hugo 0.170.1">
 <link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
@@ -413,6 +413,7 @@
             
             <blockquote>
 <p>Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业务的运营投放容器，支持跨端UI动态化发布及多种样式，助力有道词典流量变现。《Tetris Native揭秘》系列文章将详细介绍Tetris Native的设计理念和详细落地方案。</p>
+</blockquote>
             <a href="/post/tetris-native-overview/" class="post-read-more">[Read More]</a>
             
         </div>
@@ -1128,6 +1129,26 @@
 </a>
 <blockquote>
 <p>Mixins is all about how a class does what it does, it&rsquo;s inheriting and sharing concrete implementation. Interfaces is all about what a class is, it is the abstract signature and promises that the class must satisfy.</p>
+</blockquote>
+</li>
+<li>如果想对动画进行播放控制，但是没有现成的Explicit动画，那么可以使用AnimatedBuilder或者AnimatedWidget</li>
+<li>AnimatedWidget需要传入一个listenable，一般是Animation，也可以是 ChangeNotifier 或者 ValueNotifier，AnimatedWidget会在listenable变化的时候调用setState重新build从而产生动画效果。
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-dart" data-lang="dart"><span class="line"><span class="cl"><span class="c1">// 不使用AnimatedWidget
+</span></span></span><span class="line"><span class="cl"><span class="n">animation</span> <span class="o">=</span> <span class="n">Tween</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">().</span><span class="n">animate</span><span class="p">(</span><span class="n">controller</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">..</span><span class="n">addListener</span><span class="p">(()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">setState</span><span class="p">((){});</span>
+</span></span><span class="line"><span class="cl">  <span class="p">};</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="n">Widget</span> <span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span> <span class="n">context</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">GeneralWidget</span><span class="p">(</span><span class="n">animation</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 使用AnimatedWidget
+</span></span></span><span class="line"><span class="cl"><span class="n">animation</span> <span class="o">=</span> <span class="n">Tween</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">().</span><span class="n">animate</span><span class="p">(</span><span class="n">controller</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="n">Widget</span> <span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span> <span class="n">context</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">AnimatedWidget</span><span class="p">(</span><span class="n">animation</span><span class="p">);</span>
+</span></span></code></pre></div></li>
+<li>继承自AnimatedWidget一般命名为FooTransition,而继承自ImplicitlyAnimatedWidget一般命名为AnimatedFoo，这里Foo指的是没有加入动画的widget名字。AnimatedWidget与ImplicitlyAnimatedWidget的最大区别在于前者需要使用者自己维护一个Animation，可以对动画进行控制；后者自身会带一个Animation并维护自身的动画状态，不需要使用者参与管理。</li>
+<li>如果构造复杂的动画，可以使用AnimatedBuilder。为了性能考虑，可以在AnimatedBuilder中指定动画元素child，并在builder中将child传入动画中，避免每次动画tick回调都会重新build child。</li>
+</ul>
             <a href="/post/flutter-learning-note/" class="post-read-more">[Read More]</a>
             
         </div>
@@ -1477,7 +1498,7 @@
         </p>
         
         <p class="credits theme-by text-muted">
-          <a href="https://gohugo.io">Hugo v0.163.3</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          <a href="https://gohugo.io">Hugo v0.170.1</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

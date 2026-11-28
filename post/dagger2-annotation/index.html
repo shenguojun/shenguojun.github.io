@@ -145,7 +145,7 @@ Dagger最早由JakeWharton在square公司开发。后来转由Google维护并发
   <meta name="twitter:card" content="summary_large_image" />
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
-<meta name="generator" content="Hugo 0.163.3">
+<meta name="generator" content="Hugo 0.170.1">
 <link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
@@ -583,26 +583,26 @@ public class Client implements ServiceSetter {
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>这里在module中声明了一个可以提供<code>Apple</code>类依赖的方法<code>provideApple()</code>。并且component将依赖的需求方和提供方都绑定在了一起。我们来看生成的代码</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FruitModule_ProvideAppleFactory</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Factory</span><span class="o">&lt;</span><span class="n">Fruit</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">FruitModule</span><span class="w"> </span><span class="n">module</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">FruitModule_ProvideAppleFactory</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="n">module</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">module</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nd">@Override</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">FruitModule</span><span class="w"> </span><span class="kd">module</span><span class="err">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nc">public</span><span class="w"> </span><span class="n">FruitModule_ProvideAppleFactory</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="kd">module</span><span class="err">)</span> <span class="err">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nc">this</span><span class="p">.</span><span class="na">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">module</span><span class="err">;</span>
+</span></span><span class="line"><span class="cl">  <span class="err">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="err">@</span><span class="nc">Override</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">Fruit</span><span class="w"> </span><span class="nf">get</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">provideInstance</span><span class="p">(</span><span class="n">module</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Fruit</span><span class="w"> </span><span class="nf">provideInstance</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="n">module</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">proxyProvideApple</span><span class="p">(</span><span class="n">module</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">FruitModule_ProvideAppleFactory</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="n">module</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FruitModule_ProvideAppleFactory</span><span class="p">(</span><span class="n">module</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Fruit</span><span class="w"> </span><span class="nf">proxyProvideApple</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="n">instance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">provideInstance</span><span class="p">(</span><span class="kd">module</span><span class="err">);</span>
+</span></span><span class="line"><span class="cl">  <span class="err">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nc">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Fruit</span><span class="w"> </span><span class="nf">provideInstance</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="kd">module</span><span class="err">)</span> <span class="err">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nc">return</span><span class="w"> </span><span class="n">proxyProvideApple</span><span class="p">(</span><span class="kd">module</span><span class="err">);</span>
+</span></span><span class="line"><span class="cl">  <span class="err">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nc">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">FruitModule_ProvideAppleFactory</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="kd">module</span><span class="err">)</span> <span class="err">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nc">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FruitModule_ProvideAppleFactory</span><span class="p">(</span><span class="kd">module</span><span class="err">);</span>
+</span></span><span class="line"><span class="cl">  <span class="err">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nc">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Fruit</span><span class="w"> </span><span class="nf">proxyProvideApple</span><span class="p">(</span><span class="n">FruitModule</span><span class="w"> </span><span class="n">instance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Preconditions</span><span class="p">.</span><span class="na">checkNotNull</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">instance</span><span class="p">.</span><span class="na">provideApple</span><span class="p">(),</span><span class="w"> </span><span class="s">&#34;Cannot return null from a non-@Nullable @Provides method&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
@@ -640,8 +640,8 @@ public class Client implements ServiceSetter {
 <h2 id="component">@Component</h2>
 <p>因为Componet较为复杂，拿出来再单独说一下。Component的声明如下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="nd">@interface</span><span class="w"> </span><span class="n">Component</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Class</span><span class="o">&lt;?&gt;[]</span><span class="w"> </span><span class="n">modules</span><span class="p">()</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{};</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Class</span><span class="o">&lt;?&gt;[]</span><span class="w"> </span><span class="n">dependencies</span><span class="p">()</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{};</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Class</span><span class="o">&lt;?&gt;[]</span><span class="w"> </span><span class="nf">modules</span><span class="p">()</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{};</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Class</span><span class="o">&lt;?&gt;[]</span><span class="w"> </span><span class="nf">dependencies</span><span class="p">()</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{};</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@interface</span><span class="w"> </span><span class="n">Builder</span><span class="w"> </span><span class="p">{}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>这代表着<code>@Component</code>的标签中除了可以指定modules之外还可以通过dependencies引用其他的component。在被<code>@Component</code>注解的类必须是接口或者抽象类，这个被注解的类中可以包含以下三个东西：</p>
@@ -1902,7 +1902,7 @@ Kodein</li>
         </p>
         
         <p class="credits theme-by text-muted">
-          <a href="https://gohugo.io">Hugo v0.163.3</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          <a href="https://gohugo.io">Hugo v0.170.1</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
