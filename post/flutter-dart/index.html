@@ -1,37 +1,33 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
   <head><script>
       (function() {
         var saved = localStorage.getItem('theme');
-        var dark = false;
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
         } else if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
-        }
-        var hljsDark = document.getElementById('hljs-dark');
-        if (hljsDark) {
-          hljsDark.disabled = !dark;
         }
       })();
     </script>
 
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
  
 
 
-  <title>Flutter入门1——Dart语言基础</title>
+  
+  <title>Flutter入门1——Dart语言基础 - Lawrence&#39;s Blog</title>
 
   <meta name="description" content="Dart语言的某些特性可能会让习惯使用Java或者Kotlin的开发者看不懂或者感到疑惑，本文主要介绍Dart语言的一些和Java以及Kotlin不太一样的地方，旨在让Android开发者可以快速掌握Dart语言。">
+
+
 
 
 
@@ -145,50 +141,63 @@
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
 <meta name="generator" content="Hugo 0.163.3">
-<link rel="alternate" href="https://shenguojun.github.io/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"><link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
     <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
+    
     <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
     <div class="d-flex align-items-center">
       
       
       
-      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
         <span class="fas fa-list"></span>
       </button>
       
       
       
       <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
-        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
         <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
         <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
       
       
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -330,72 +339,8 @@
 
           
 
-          <h1>TOC</h1>
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#1-变量数据类型">1 变量&amp;数据类型</a>
-          <ul>
-            <li><a href="#11-初始化">1.1 初始化</a></li>
-            <li><a href="#12-final">1.2 Final</a></li>
-            <li><a href="#13-类型转换">1.3 类型转换</a></li>
-            <li><a href="#14-string">1.4 String</a></li>
-            <li><a href="#15-空安全">1.5 空安全</a></li>
-            <li><a href="#16-注释">1.6 注释</a></li>
-          </ul>
-        </li>
-        <li><a href="#2-方法函数">2 方法函数</a>
-          <ul>
-            <li><a href="#21-具名参数named-parameters">2.1 具名参数（Named Parameters）</a></li>
-            <li><a href="#22-位置参数positional-parameters">2.2 位置参数（Positional parameters）</a></li>
-            <li><a href="#23-匿名方法">2.3 匿名方法</a></li>
-            <li><a href="#24-扩展方法">2.4 扩展方法</a></li>
-          </ul>
-        </li>
-        <li><a href="#3-类">3 类</a>
-          <ul>
-            <li><a href="#31-cascade-操作符">3.1 Cascade 操作符</a></li>
-            <li><a href="#32-library引入">3.2 Library引入</a></li>
-            <li><a href="#33-可见性">3.3 可见性</a></li>
-            <li><a href="#34-构造函数">3.4 构造函数</a></li>
-            <li><a href="#35-getters--setters">3.5 Getters &amp; Setters</a></li>
-            <li><a href="#36-callable类">3.6 Callable类</a></li>
-            <li><a href="#37-操作符重载">3.7 操作符重载</a></li>
-          </ul>
-        </li>
-        <li><a href="#4-继承">4. 继承</a>
-          <ul>
-            <li><a href="#41-covariant">4.1 covariant</a></li>
-            <li><a href="#42-接口">4.2 接口</a></li>
-            <li><a href="#43-mixins">4.3 Mixins</a></li>
-          </ul>
-        </li>
-        <li><a href="#5-异常处理">5. 异常处理</a>
-          <ul>
-            <li><a href="#51-rethrow">5.1 rethrow</a></li>
-          </ul>
-        </li>
-        <li><a href="#6-collections操作">6. Collections操作</a>
-          <ul>
-            <li><a href="#61-list">6.1 List</a></li>
-            <li><a href="#62-set">6.2 Set</a></li>
-            <li><a href="#63-map">6.3 Map</a></li>
-            <li><a href="#64-transform方法">6.4 Transform方法</a></li>
-          </ul>
-        </li>
-        <li><a href="#7-异步">7. 异步</a>
-          <ul>
-            <li><a href="#71-futures">7.1 Futures</a></li>
-            <li><a href="#72-streams">7.2 Streams</a></li>
-            <li><a href="#73-isolates">7.3 Isolates</a></li>
-          </ul>
-        </li>
-        <li><a href="#参考">参考</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
+          
+          
           <p>Dart语言的某些特性可能会让习惯使用Java或者Kotlin的开发者看不懂或者感到疑惑，本文主要介绍Dart语言的一些和Java以及Kotlin不太一样的地方，旨在让Android开发者可以快速掌握Dart语言。</p>
 <h2 id="1-变量数据类型">1 变量&amp;数据类型</h2>
 <h3 id="11-初始化">1.1 初始化</h3>
@@ -1032,7 +977,8 @@
 <p>所有的Dart代码都是运行在isolate中的，每个isolate只有一个线程，isolate之间不会共享内存。</p>
 <p>在单个isolate中，如果因为系统I/O、或者等待HTTP请求、或者与浏览器通信、或者等待另一个isolate处理返回、或者等待timer计时触发等，需要等待在非当前isloate处理的事情（这些事情要不就在不同的线程中运行，要不就是由操作系统或者Dart运行时处理，允许与当前的isolate同时执行），可以使用Futrue或者Stream进行异步操作。</p>
 <p>一个例子是读取文件的内容：</p>
-<p><img src="https://dart.dev/guides/language/concurrency/images/basics-await.png" alt="Flowchart-like figure showing app code executing from start to exit, waiting for native I/O in between"></p>
+<p><img src="https://dart.dev/guides/language/concurrency/images/basics-await.png" alt="Flowchart-like figure showing app code executing from start to exit, waiting for native I/O in between" loading="lazy">
+</p>
 <p>如果是进行复杂耗CPU的计算任务，需要在独立的isolate中执行。</p>
 <h3 id="71-futures">7.1 Futures</h3>
 <p>对于耗时I/0等任务，可以使用<code>Future</code>类来避免主线程阻塞，例如：</p>
@@ -1084,7 +1030,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="n">Future</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span> <span class="n">example</span><span class="p">()</span> <span class="kd">async</span> <span class="o">=&gt;</span> <span class="m">3</span><span class="p">;</span>
 </span></span></code></pre></div><h3 id="72-streams">7.2 Streams</h3>
 <p>Stream类型也是表示未来返回的结果，与Future不同的是Stream表示的不是单一个结果，而是一连串的结果。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20220824154717676.png" alt="image-20220824154717676"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20220824154717676.png" alt="image-20220824154717676" loading="lazy">
+</p>
 <p>Stream中有几个概念：</p>
 <ul>
 <li>Generator：负责生产数据并通过stream发送</li>
@@ -1253,7 +1200,8 @@
 <p>与Java等其他语言不同，Dart不支持直接开启多线程来处理后台复杂计算任务，也没有线程安全的例如<code>AtomicInteger</code>的类型，也不支持信号量、互斥锁等避免数据竞争和多线程编程问题的手段。</p>
 <p>Dart代码都是运行在isolates中，每个isolate中只有一个线程，isolate之间不会共享内存，isolate之间通过message进行通信，因此Dart中不存在数据竞争。</p>
 <p>如何在一个线程实现异步处理呢？每个isolate中都包含一个Event loop，异步方法会被切分成多个事件放到Event loop中，从而达到不阻塞的效果。</p>
-<p><img src="https://dart.dev/guides/language/concurrency/images/basics-isolate.png" alt="A more general figure showing that any isolate runs some code, optionally responds to events, and then exits"></p>
+<p><img src="https://dart.dev/guides/language/concurrency/images/basics-isolate.png" alt="A more general figure showing that any isolate runs some code, optionally responds to events, and then exits" loading="lazy">
+</p>
 <p>例如下面代码：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-dart" data-lang="dart"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">requestAsync</span><span class="p">()</span> <span class="kd">async</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="n">print</span><span class="p">(</span><span class="s2">&#34;event in async but not future&#34;</span><span class="p">);</span>
@@ -1280,10 +1228,12 @@
 </span></span></span><span class="line"><span class="cl"><span class="c1">// event in future
 </span></span></span><span class="line"><span class="cl"><span class="c1">// future result
 </span></span></span></code></pre></div><p>isolate中的Event loop大致如下：</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/isolate_event_loop.drawio.png" alt="isolate_event_loop.drawio"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/isolate_event_loop.drawio.png" alt="isolate_event_loop.drawio" loading="lazy">
+</p>
 <h4 id="731-多个isolates">7.3.1 多个isolates</h4>
 <p>Dart application可以有多个isolate，可以使用<code>Isolate.spawn()</code>创建。Isolates有各自的内存空间以及event loop，不同isolate不会共享内存，isolate之间通过message通信。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20220824192820534.png" alt="image-20220824192820534"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20220824192820534.png" alt="image-20220824192820534" loading="lazy">
+</p>
 <p>Isolate有<code>ReceivePort</code>以及<code>SendPort</code>用于接受和发送message，例如：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-dart" data-lang="dart"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">main</span><span class="p">()</span> <span class="kd">async</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// Read some data.
@@ -1305,7 +1255,8 @@
 </span></span><span class="line"><span class="cl">  <span class="kd">final</span> <span class="n">jsonData</span> <span class="o">=</span> <span class="n">jsonDecode</span><span class="p">(</span><span class="n">fileData</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="n">Isolate</span><span class="p">.</span><span class="n">exit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">jsonData</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><p><img src="https://dart.dev/guides/language/concurrency/images/isolate-api.png" alt="A figure showing the previous snippets of code running in the main isolate and in the worker isolate"></p>
+</span></span></code></pre></div><p><img src="https://dart.dev/guides/language/concurrency/images/isolate-api.png" alt="A figure showing the previous snippets of code running in the main isolate and in the worker isolate" loading="lazy">
+</p>
 <p>通常情况下不会直接调用<code>Isolate.spawn()</code>，而是调用<code>Future&lt;T&gt; compute(...)</code>，例如：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-dart" data-lang="dart"><span class="line"><span class="cl"> <span class="c1">// Model class
 </span></span></span><span class="line"><span class="cl"><span class="kd">class</span> <span class="nc">PrimeParams</span> <span class="p">{</span>
@@ -1337,12 +1288,15 @@
           
           
 
+          
 
         
         
           <div class="blog-tags">
             <span>Tags: </span>
-            <a href="/tags/flutter/">flutter</a>&nbsp;
+            
+              <a href="/tags/flutter/">flutter</a>&nbsp;
+            
           </div>
         
 
@@ -1450,14 +1404,17 @@
       
         
       
-
-      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
-  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
-    <div class="toc-header">
-      <span class="toc-title">Table of Contents</span>
-      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
     </div>
-    <nav class="toc-body"><nav id="TableOfContents">
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
   <ul>
     <li>
       <ul>
@@ -1522,14 +1479,7 @@
     </li>
   </ul>
 </nav></nav>
-  </div>
-  <div class="toc-backdrop" id="toc-backdrop"></div>
 </div>
-
-    </div>
-  </div>
-</div>
-
     
       
 <footer>
@@ -1619,16 +1569,23 @@
       
 
       
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script><script> hljs.highlightAll(); </script>
-<script> $(document).ready(function() {$("pre.chroma").css("padding","0");}); </script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
 
 
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
 
 
 

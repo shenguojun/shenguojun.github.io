@@ -1,37 +1,33 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
   <head><script>
       (function() {
         var saved = localStorage.getItem('theme');
-        var dark = false;
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
         } else if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
-        }
-        var hljsDark = document.getElementById('hljs-dark');
-        if (hljsDark) {
-          hljsDark.disabled = !dark;
         }
       })();
     </script>
 
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
  
 
 
-  <title>如何优化Androd App启动速度</title>
+  
+  <title>如何优化Androd App启动速度 - Lawrence&#39;s Blog</title>
 
   <meta name="description" content="在上一篇文章《如何统计Android App启动时间》中我们探讨了如何统计Android App的启动时间，以及简要分析了App启动流程。这一篇文章主要讲如何在实战中提升Android App的启动速度。下面我们先回顾一下App的启动流程。转载请注明出处：Lawrence_Shen">
+
+
 
 
 
@@ -135,50 +131,63 @@
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
 <meta name="generator" content="Hugo 0.163.3">
-<link rel="alternate" href="https://shenguojun.github.io/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"><link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
     <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
+    
     <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
     <div class="d-flex align-items-center">
       
       
       
-      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
         <span class="fas fa-list"></span>
       </button>
       
       
       
       <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
-        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
         <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
         <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
       
       
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -320,29 +329,8 @@
 
           
 
-          <h1>TOC</h1>
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#app-启动流程分析">App 启动流程分析</a></li>
-        <li><a href="#解决问题">解决问题</a>
-          <ul>
-            <li><a href="#控制static初始化范围">控制Static初始化范围</a></li>
-            <li><a href="#viewstub-初始化延迟">ViewStub 初始化延迟</a></li>
-            <li><a href="#fragment懒加载">Fragment懒加载</a></li>
-            <li><a href="#使用后台线程">使用后台线程</a></li>
-            <li><a href="#使用eventbus">使用EventBus</a></li>
-            <li><a href="#启动闪屏主题设置">启动闪屏主题设置</a></li>
-            <li><a href="#其他可以优化的细节">其他可以优化的细节</a></li>
-          </ul>
-        </li>
-        <li><a href="#后记">后记</a></li>
-        <li><a href="#参考">参考</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
+          
+          
           <p>在上一篇文章<a href="http://www.jianshu.com/p/59a2ca7df681">《如何统计Android App启动时间》</a>中我们探讨了如何统计Android App的启动时间，以及简要分析了App启动流程。这一篇文章主要讲如何在实战中提升Android App的启动速度。下面我们先回顾一下App的启动流程。转载请注明出处：<a href="http://www.jianshu.com/u/b692bbf77991">Lawrence_Shen</a></p>
 <h2 id="app-启动流程分析">App 启动流程分析</h2>
 <p>  上一篇文章<a href="http://www.jianshu.com/p/59a2ca7df681">《如何统计Android App启动时间》</a>我们定义了从用户角度上观察的启动时间。我们把这段时间再细分成两段，一段是从用户点击Launcher图标到进入第一个Acitivity的时间，另一段是从第一个Activity到最后首页Activity完全展示出来用户可进行操作的时间。在第一段时间中耗时的任务主要体现在Application的创建，第二段时间耗时主要是因为Activity的创建以及在最后首页Activity展示之前的业务流程。主要解决的思路有两个：一个是<strong>尽可能将初始化延后到真正调用的时候</strong>，另一个是<strong>尽可能将不是用户第一时间能体验的业务功能延后</strong>。经过对我们App的详细分析以及对业务的了解，可以通过以下一些方法来解决应用启动慢的问题。</p>
@@ -509,7 +497,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>真正的Fragment需要继承<code>InheritedFakeFragment</code>，并将的<code>onCreateView</code>，<code>onViewCreated</code>方法修改为<code>onLazyCreateView</code>，<code>onLazyViewCreated</code>。修改如下图所示。
-<img src="http://upload-images.jianshu.io/upload_images/2057980-b8e18697342f93c0.PNG?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="继承延迟加载Fragment对比.PNG"></p>
+<img src="http://upload-images.jianshu.io/upload_images/2057980-b8e18697342f93c0.PNG?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="继承延迟加载Fragment对比.PNG" loading="lazy">
+</p>
 <p>创建时直接new出来<code>InheritedLazyFragment.newInstance(&quot;InheritedLazyFragment&quot;, position);</code>。</p>
 <p>  第一种方式是<strong>代理模式</strong>，先创建代理的Fragment，当代理Fragment得到用户焦点之后再将真实的Fragment加入其中。具体实现如下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="cm">/**
@@ -713,7 +702,8 @@
 	</tbody>
 </table>
 <p>效果如下：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/2057980-2af5d3b670175797.gif?imageMogr2/auto-orient/strip" alt="fragment-lazy-load.gif"></p>
+<p><img src="http://upload-images.jianshu.io/upload_images/2057980-2af5d3b670175797.gif?imageMogr2/auto-orient/strip" alt="fragment-lazy-load.gif" loading="lazy">
+</p>
 <h3 id="使用后台线程">使用后台线程</h3>
 <p>  在启动的过程中，尽量把能在后台做的任务都放到后台，可以使用以下几个方式来执行后台任务：</p>
 <ul>
@@ -794,7 +784,8 @@
     &lt;/item&gt;
 &lt;/layer-list&gt;
 </code></pre><p>效果如下：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/2057980-cd350aa92e616b28.gif?imageMogr2/auto-orient/strip" alt="启动闪屏主题.gif"></p>
+<p><img src="http://upload-images.jianshu.io/upload_images/2057980-cd350aa92e616b28.gif?imageMogr2/auto-orient/strip" alt="启动闪屏主题.gif" loading="lazy">
+</p>
 <h3 id="其他可以优化的细节">其他可以优化的细节</h3>
 <ul>
 <li>减少广告等业务逻辑时间
@@ -824,12 +815,15 @@
           
           
 
+          
 
         
         
           <div class="blog-tags">
             <span>Tags: </span>
-            <a href="/tags/android/">android</a>&nbsp;
+            
+              <a href="/tags/android/">android</a>&nbsp;
+            
           </div>
         
 
@@ -937,14 +931,17 @@
       
         
       
-
-      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
-  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
-    <div class="toc-header">
-      <span class="toc-title">Table of Contents</span>
-      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
     </div>
-    <nav class="toc-body"><nav id="TableOfContents">
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
   <ul>
     <li>
       <ul>
@@ -966,14 +963,7 @@
     </li>
   </ul>
 </nav></nav>
-  </div>
-  <div class="toc-backdrop" id="toc-backdrop"></div>
 </div>
-
-    </div>
-  </div>
-</div>
-
     
       
 <footer>
@@ -1063,16 +1053,23 @@
       
 
       
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script><script> hljs.highlightAll(); </script>
-<script> $(document).ready(function() {$("pre.chroma").css("padding","0");}); </script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
 
 
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
 
 
 

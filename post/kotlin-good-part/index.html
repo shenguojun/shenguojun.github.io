@@ -1,39 +1,36 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
   <head><script>
       (function() {
         var saved = localStorage.getItem('theme');
-        var dark = false;
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
         } else if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
-        }
-        var hljsDark = document.getElementById('hljs-dark');
-        if (hljsDark) {
-          hljsDark.disabled = !dark;
         }
       })();
     </script>
 
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
  
 
 
-  <title>Kotlin精髓</title>
+  
+  <title>Kotlin精髓 - Lawrence&#39;s Blog</title>
 
   <meta name="description" content="
+
 前言
 从谨慎地在项目中引入kotlin到全部转为kotlin开发我们用了大概半年的时间。这中间经历了从在一个小功能中尝试使用到完全使用kotlin完成了大版本开发的过程。使用方法也从仅仅地用java风格写kotlin代码，慢慢地变成使用kotlin风格去编写代码。">
+
+
 
 
 
@@ -110,7 +107,7 @@
       "dateCreated": "2018-11-07T17:42:32+08:00",
       "dateModified": "2018-11-07T17:42:32+08:00",
       "datePublished": "2018-11-07T17:42:32+08:00",
-      "description": "\n前言 从谨慎地在项目中引入kotlin到全部转为kotlin开发我们用了大概半年的时间。这中间经历了从在一个小功能中尝试使用到完全使用kotlin完成了大版本开发的过程。使用方法也从仅仅地用java风格写kotlin代码，慢慢地变成使用kotlin风格去编写代码。\n",
+      "description": " 前言 从谨慎地在项目中引入kotlin到全部转为kotlin开发我们用了大概半年的时间。这中间经历了从在一个小功能中尝试使用到完全使用kotlin完成了大版本开发的过程。使用方法也从仅仅地用java风格写kotlin代码，慢慢地变成使用kotlin风格去编写代码。\n",
       "headline": "Kotlin精髓",
       "image": "https://shenguojun.github.io/image/bugzongchai.png",
       "inLanguage": "en",
@@ -142,6 +139,7 @@
 <link rel="canonical" href="https://shenguojun.github.io/post/kotlin-good-part/" />
   <meta name="twitter:title" content="Kotlin精髓" />
   <meta name="twitter:description" content="
+
 前言
 从谨慎地在项目中引入kotlin到全部转为kotlin开发我们用了大概半年的时间。这中间经历了从在一个小功能中尝试使用到完全使用kotlin完成了大版本开发的过程。使用方法也从仅仅地用java风格写kotlin代码，慢慢地变成使用kotlin风格去编写代码。">
   <meta name="twitter:image" content="https://shenguojun.github.io/image/bugzongchai.png" />
@@ -149,50 +147,63 @@
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
 <meta name="generator" content="Hugo 0.163.3">
-<link rel="alternate" href="https://shenguojun.github.io/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"><link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
     <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
+    
     <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
     <div class="d-flex align-items-center">
       
       
       
-      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
         <span class="fas fa-list"></span>
       </button>
       
       
       
       <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
-        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
         <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
         <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
       
       
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -334,56 +345,17 @@
 
           
 
-          <h1>TOC</h1>
-          <nav id="TableOfContents">
-  <ul>
-    <li><a href="#前言">前言</a></li>
-    <li><a href="#kotlin设计哲学">Kotlin设计哲学</a></li>
-    <li><a href="#空值安全">空值安全</a></li>
-    <li><a href="#扩展">扩展</a>
-      <ul>
-        <li><a href="#扩展函数">扩展函数</a></li>
-        <li><a href="#扩展属性">扩展属性</a></li>
-      </ul>
-    </li>
-    <li><a href="#集合">集合</a></li>
-    <li><a href="#运算符">运算符</a>
-      <ul>
-        <li><a href="#运算符重载">运算符重载</a></li>
-        <li><a href="#infix">infix</a></li>
-      </ul>
-    </li>
-    <li><a href="#整洁kotlin风格">整洁Kotlin风格</a>
-      <ul>
-        <li><a href="#方法参数">方法参数</a></li>
-        <li><a href="#带接收者的lambda表达式">带接收者的lambda表达式</a></li>
-        <li><a href="#let-run-with-apply-also">let run with apply also</a></li>
-        <li><a href="#dsl构建">DSL构建</a></li>
-      </ul>
-    </li>
-    <li><a href="#属性代理">属性代理</a></li>
-    <li><a href="#解构">解构</a></li>
-    <li><a href="#协程coroutine">协程Coroutine</a></li>
-    <li><a href="#在android中使用">在Android中使用</a>
-      <ul>
-        <li><a href="#findviewbyid">findViewById</a></li>
-        <li><a href="#anko">anko</a></li>
-        <li><a href="#ktx">ktx</a></li>
-      </ul>
-    </li>
-    <li><a href="#与java不太一样的地方">与Java不太一样的地方</a></li>
-    <li><a href="#学习资源">学习资源</a></li>
-    <li><a href="#问题">问题</a></li>
-    <li><a href="#最后">最后</a></li>
-  </ul>
-</nav>
-          <p><img src="https://upload-images.jianshu.io/upload_images/2057980-a3f52c9bfe0e692d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="引言"></p>
+          
+          
+          <p><img src="https://upload-images.jianshu.io/upload_images/2057980-a3f52c9bfe0e692d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="引言" loading="lazy">
+</p>
 <h1 id="前言">前言</h1>
 <p>从谨慎地在项目中引入kotlin到全部转为kotlin开发我们用了大概半年的时间。这中间经历了从在一个小功能中尝试使用到完全使用kotlin完成了大版本开发的过程。使用方法也从仅仅地用java风格写kotlin代码，慢慢地变成使用kotlin风格去编写代码。</p>
 <p>到目前为止，kotlin的引入至少没有给我们带来不必要的麻烦，在慢慢品尝kotlin语法糖的过程中，我们领略到了能给开发者真正带来好处的一些特性。本文就是对这些我们认为是精髓的一些特性的进行总结，希望能给还在犹豫是否要开始学习kotlin或者刚开始编写kotlin但是不知道该如何利用kotlin的人们先一睹kotlin的优雅风采。</p>
 <h1 id="kotlin设计哲学">Kotlin设计哲学</h1>
 <p>KotlinConf 2018 - Conference Opening Keynote by Andrey Breslav 上讲的Kotlin设计理念：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-e00727992fed0bc6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="2018KotlinConference">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-e00727992fed0bc6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="2018KotlinConference" loading="lazy">
+
 Kotlin拥有强大的IDE厂商Intellij和Google的支持，保证了其务实、简洁、安全和与JAVA互操作的良好设计理念。</p>
 <p>其中务实表示了Kotlin并没有独创一些当前没有或大众不太熟悉的设计理念，而是吸收了众多其他语言的精髓，并且提供强大的IDE支持，能真正方便开发者运用到实际项目之中。</p>
 <p>简洁主要指的是Kotlin支持隐藏例如getter、setter等Java样板代码，并且有大量的标准库以及灵活的重载和扩展机制，来使代码变得更加直观和简洁。</p>
@@ -398,7 +370,8 @@ Kotlin拥有强大的IDE厂商Intellij和Google的支持，保证了其务实、
     b = null // ok
 }
 </code></pre><p>对空的操作有以下这些</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/2057980-bf124e44a0b88136.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="空值运算符"></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/2057980-bf124e44a0b88136.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="空值运算符" loading="lazy">
+</p>
 <p>使用安全调用运算符 <code>?:</code> 可以避免Java中大量的空值判断。以下是一个对比的例子：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// 用Java实现</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">sendMessageToClient</span><span class="p">(</span><span class="w">
@@ -441,7 +414,8 @@ fun sendMessageToClient(
 }
 </code></pre><p>其中<code>sortedDescending</code>以及<code>joinToString</code>都是Kotlin内置的扩展方法。
 上述的函数会输出</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/2057980-38b2abdc4a64752a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="扩展函数实例输出"></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/2057980-38b2abdc4a64752a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="扩展函数实例输出" loading="lazy">
+</p>
 <p>Kotlin内部的实现如下</p>
 <pre tabindex="0"><code>public fun &lt;T : Comparable&lt;T&gt;&gt; Iterable&lt;T&gt;.sortedDescending(): List&lt;T&gt; {
     return sortedWith(reverseOrder())
@@ -734,7 +708,8 @@ fun main() {
     println(first + DAY * 2 + YEAR * 2)
 }
 </code></pre><p>输出为以下：</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/2057980-0a39304797f3b80e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="运算符重载例子输出"></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/2057980-0a39304797f3b80e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="运算符重载例子输出" loading="lazy">
+</p>
 <p>只要实现以下运算符重载既可：</p>
 <pre tabindex="0"><code>operator fun MyDate.rangeTo(other: MyDate): DateRange = DateRange(this, other)
 
@@ -1172,12 +1147,15 @@ Java中使用<code>extends</code>和<code>super</code>来区分泛型中生产�
           
           
 
+          
 
         
         
           <div class="blog-tags">
             <span>Tags: </span>
-            <a href="/tags/android/">android</a>&nbsp;
+            
+              <a href="/tags/android/">android</a>&nbsp;
+            
           </div>
         
 
@@ -1285,14 +1263,17 @@ Java中使用<code>extends</code>和<code>super</code>来区分泛型中生产�
       
         
       
-
-      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
-  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
-    <div class="toc-header">
-      <span class="toc-title">Table of Contents</span>
-      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
     </div>
-    <nav class="toc-body"><nav id="TableOfContents">
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
   <ul>
     <li><a href="#前言">前言</a></li>
     <li><a href="#kotlin设计哲学">Kotlin设计哲学</a></li>
@@ -1334,14 +1315,7 @@ Java中使用<code>extends</code>和<code>super</code>来区分泛型中生产�
     <li><a href="#最后">最后</a></li>
   </ul>
 </nav></nav>
-  </div>
-  <div class="toc-backdrop" id="toc-backdrop"></div>
 </div>
-
-    </div>
-  </div>
-</div>
-
     
       
 <footer>
@@ -1431,16 +1405,23 @@ Java中使用<code>extends</code>和<code>super</code>来区分泛型中生产�
       
 
       
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script><script> hljs.highlightAll(); </script>
-<script> $(document).ready(function() {$("pre.chroma").css("padding","0");}); </script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
 
 
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
 
 
 

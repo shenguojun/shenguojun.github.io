@@ -1,38 +1,35 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
   <head><script>
       (function() {
         var saved = localStorage.getItem('theme');
-        var dark = false;
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
         } else if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
-        }
-        var hljsDark = document.getElementById('hljs-dark');
-        if (hljsDark) {
-          hljsDark.disabled = !dark;
         }
       })();
     </script>
 
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
  
 
 
-  <title>深入理解Android Runtime</title>
+  
+  <title>深入理解Android Runtime - Lawrence&#39;s Blog</title>
 
   <meta name="description" content="
+
 上图是Android整体的架构，Android Runtime之于Android而言相当于心脏之于人体，是Android程序加载和运行的环境。这篇文章主要针对Android Runtime部分进行展开，探讨Android Runtime的发展以及目前现状，并介绍应用Profile-Guided Optimization(PGO)技术对应用启动速度进行优化的可行性。">
+
+
 
 
 
@@ -109,7 +106,7 @@
       "dateCreated": "2022-08-08T11:07:45+08:00",
       "dateModified": "2022-08-08T11:07:45+08:00",
       "datePublished": "2022-08-08T11:07:45+08:00",
-      "description": "\n上图是Android整体的架构，Android Runtime之于Android而言相当于心脏之于人体，是Android程序加载和运行的环境。这篇文章主要针对Android Runtime部分进行展开，探讨Android Runtime的发展以及目前现状，并介绍应用Profile-Guided Optimization(PGO)技术对应用启动速度进行优化的可行性。\n",
+      "description": " 上图是Android整体的架构，Android Runtime之于Android而言相当于心脏之于人体，是Android程序加载和运行的环境。这篇文章主要针对Android Runtime部分进行展开，探讨Android Runtime的发展以及目前现状，并介绍应用Profile-Guided Optimization(PGO)技术对应用启动速度进行优化的可行性。\n",
       "headline": "深入理解Android Runtime",
       "image": "https://shenguojun.github.io/image/bugzongchai.png",
       "inLanguage": "en",
@@ -141,56 +138,70 @@
 <link rel="canonical" href="https://shenguojun.github.io/post/android_runtime/" />
   <meta name="twitter:title" content="深入理解Android Runtime" />
   <meta name="twitter:description" content="
+
 上图是Android整体的架构，Android Runtime之于Android而言相当于心脏之于人体，是Android程序加载和运行的环境。这篇文章主要针对Android Runtime部分进行展开，探讨Android Runtime的发展以及目前现状，并介绍应用Profile-Guided Optimization(PGO)技术对应用启动速度进行优化的可行性。">
   <meta name="twitter:image" content="https://shenguojun.github.io/image/bugzongchai.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
 <meta name="generator" content="Hugo 0.163.3">
-<link rel="alternate" href="https://shenguojun.github.io/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"><link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
     <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
+    
     <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
     <div class="d-flex align-items-center">
       
       
       
-      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
         <span class="fas fa-list"></span>
       </button>
       
       
       
       <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
-        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
         <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
         <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
       
       
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -332,49 +343,39 @@
 
           
 
-          <h1>TOC</h1>
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#app运行时演进">App运行时演进</a>
-          <ul>
-            <li><a href="#jvm">JVM</a></li>
-            <li><a href="#dvmandroid-2122">DVM(Android 2.1/2.2)</a></li>
-            <li><a href="#art-aotandroid-4450">ART-AOT(Android 4.4/5.0)</a></li>
-            <li><a href="#art-pgoandroid-70">ART-PGO(Android 7.0)</a></li>
-            <li><a href="#art-cloud-profileandroid-90">ART-Cloud Profile(Android 9.0)</a></li>
-            <li><a href="#baseline-profile">Baseline Profile</a></li>
-          </ul>
-        </li>
-        <li><a href="#参考">参考</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-          <p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/android-stack_2x.png" alt="Android Platform Architecture"></p>
+          
+          
+          <p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/android-stack_2x.png" alt="Android Platform Architecture" loading="lazy">
+</p>
 <p>上图是Android整体的架构，Android Runtime之于Android而言相当于心脏之于人体，是Android程序加载和运行的环境。这篇文章主要针对Android Runtime部分进行展开，探讨Android Runtime的发展以及目前现状，并介绍应用Profile-Guided Optimization(PGO)技术对应用启动速度进行优化的可行性。</p>
 <h2 id="app运行时演进">App运行时演进</h2>
 <h3 id="jvm">JVM</h3>
 <p>Android原生代码使用Java或者Kotlin编写，这些代码会通过javac或者kotlinc编译成.class文件，在Android之前，这些.class文件会被输入到JVM中执行。JVM可以简单分为三个子系统，分别是Class Loader、Runtime Data Area以及Execution Engine。其中Class Loader主要负责加载类、校验字节码、符号引用链接及对静态变量和静态方法分配内存并初始化。Runtime Data负责存储数据，分为方法区、堆区、栈区、程序计数器以及本地方法栈。Execution Engine负责二进制代码的执行以及垃圾回收。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*90GzG4RaWMMBxzJZfW3TVA.png" alt="img"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*90GzG4RaWMMBxzJZfW3TVA.png" alt="img" loading="lazy">
+</p>
 <p>Execution Engine中，会采用Interpreter或者JIT执行。其中Interpreter表示在运行的过程中对二进制代码进行解释，每次执行相同的二进制代码都进行解释比较浪费资源，因此对于热区的二进制代码会进行JIT即时编译，对二进制代码编译成机器码，这样相同的二进制代码执行时，就不用再次进行解释。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*z-OtDrR1xqUyymP01nmzTQ.png" alt="img"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*z-OtDrR1xqUyymP01nmzTQ.png" alt="img" loading="lazy">
+</p>
 <h3 id="dvmandroid-2122">DVM(Android 2.1/2.2)</h3>
 <p>JVM是stack-based的运行环境，在移动设备中对性能和存储空间要求较高，因此Android使用了register-based的Dalvik VM。从JVM转换到DVM我们需要将.class文件转换为.dex文件，从.class转换到.dex的过程需要经过 desugar -&gt; proguard -&gt; dex compiler三个过程，这三个过程后来逐步变成 proguard -&gt; D8(Desugar) 直到演变到今天只需要一步R8(D8(Desugar))。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*APXAk8JFCdcfOPTpCD7SeQ.png" alt="img"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*APXAk8JFCdcfOPTpCD7SeQ.png" alt="img" loading="lazy">
+</p>
 <p>我们主要关注Android中Runtime Engine与JVM的区别。在Android早期的版本里面，只存在Interpreter解释器，到了Android2.2版本将JIT引入，这个版本Dalvik与JVM的Runtime Engine区别不大。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630153643456.png" alt="image-20210630153643456"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630153643456.png" alt="image-20210630153643456" loading="lazy">
+</p>
 <h3 id="art-aotandroid-4450">ART-AOT(Android 4.4/5.0)</h3>
 <p>为了加快应用的启动速度和体验，到了Android4.4，Google提供了一个新的运行时环境ART(Android Runtime)，到了Android5.0，ART替换Dalvik成为唯一的运行时环境。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630153852139.png" alt="image-20210630153852139"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630153852139.png" alt="image-20210630153852139" loading="lazy">
+</p>
 <p>ART运行时环境中，采用了AOT(Ahead-of-time)编译方式，即在应用安装的时候就将.dex提前编译成机器码，经过AOT编译之后.dex文件会生成.oat文件。这样在应用启动执行的时候，因为不需要进行解释编译，大大加快了启动速度。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630154438374.png" alt="image-20210630154438374"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630154438374.png" alt="image-20210630154438374" loading="lazy">
+</p>
 <p>然而AOT带来了以下两个问题：</p>
 <ol>
 <li>
 <p>应用安装时间大幅增加，由于在安装的过程中同时需要编译成机器码，应用安装时间会比较长，特别在系统升级的时候，需要对所有应用进行重新编译，出现了经典的升级等待噩梦。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*aKZJgCOMWCfoCr4btsdAFQ.png" alt="img"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*aKZJgCOMWCfoCr4btsdAFQ.png" alt="img" loading="lazy">
+</p>
 </li>
 <li>
 <p>应用占用过多的存储空间，由于所有应用都被编译成.oat机器码，应用所占的存储空间大大增加，使得本来并不充裕的存储空间变得雪上加霜。</p>
@@ -387,21 +388,28 @@
 <p>当应用处于空闲（屏幕关闭且充电）的状态时，编译守护进程会根据Profile文件进行AOT编译。</p>
 <p>当应用重新打开时，进行过JIT和AOT编译的代码可以直接执行。</p>
 <p>这样就可以在应用安装速度以及应用打开速度之间取得平衡。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630184913469.png" alt="image-20210630184913469"></p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*tCwFSndZOofgYb-TNNWhCw.png" alt="img"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210630184913469.png" alt="image-20210630184913469" loading="lazy">
+</p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/1*tCwFSndZOofgYb-TNNWhCw.png" alt="img" loading="lazy">
+</p>
 <p>JIT 工作流程：</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/jit-workflow.png" alt="JIT architecture"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/jit-workflow.png" alt="JIT architecture" loading="lazy">
+</p>
 <h3 id="art-cloud-profileandroid-90">ART-Cloud Profile(Android 9.0)</h3>
 <p>不过这里还是有一个问题，就是当用户第一次安装应用的时候并没有进行任何的AOT优化，通常会经过用户多次的使用才能使得启动速度得到优化。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image1.png" alt="img"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image1.png" alt="img" loading="lazy">
+</p>
 <p>考虑到一个应用通常会有一些用户经常使用执行的代码（例如启动部分以及用户常用功能）并且大多数时候会有先行版本用于收集Profile数据，因此Google考虑将用户生成的Profile文件上传到Google Play中，并在应用安装时同时带上这个Profile文件，在安装的过程中，会根据这个Profile对应用进行部分的AOT编译。这样当用户安装完第一次打开的时候，就能达到较快的启动速度。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image4.png" alt="img"></p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210708160128463.png" alt="image-20210708160128463"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image4.png" alt="img" loading="lazy">
+</p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20210708160128463.png" alt="image-20210708160128463" loading="lazy">
+</p>
 <p>Profile in cloude 需要系统应用市场支持，在国内市场使用Google Play的占比非常低，因此cloud profile的优化在国内几乎是没有作用的，不过Profile的机制提供了一个可以做启动优化的思路。早在2019年，支付宝就在秒开技术的回应的里面提到过profile-based compile的技术，参考：<a href="https://www.zhihu.com/question/322429114">如何看待今日头条自媒体发布谣言称「支付宝几乎秒开是因为采用华为方舟编译器」？</a>，这也是我们一直研究Profile技术的原因。困扰着我们的一直有两个问题，第一个问题是如何生成Profile文件，第二个问题是怎么使用生成的Profile文件。对于第一个问题的解决相对还是有思路的，因为app运行就会生成profile文件，因此我们手动运行几次app就能在文件系统中收集到这个文件，不过如何以一种较为自动化的手段收集仍然是个问题。第二个问题我们知道Profile文件最终生成的位置，因此我们可以把生成的文件放到相应的系统目录，不过大多数手机和应用都没有权限直接放置这个文件。因此Profile优化技术一直都没有落地，直到Baseline Proflie让我们看到了希望。</p>
 <h3 id="baseline-profile">Baseline Profile</h3>
 <p>Baseline Profile是一套生成和使用Profile文件的工具，在2022年一月份开始进入视野，随后在Google I/O 2022随着Jetpack新变化得到广泛关注。其背景是Google Map加快了发版速度，Cloud Profle还没完全收集好就上新版，导致Cloud Proflie失效。还有一个背景是Jetpack Compose 不是系统代码，因此没有完全编译成机器码，而且Jetpack Compose库比较大，因此在Profile生成之前使用了Jetpack Compose的应用启动会产生性能问题。最后Google为了解决这些问题，创造了收集Profile的BaselineProfileRule Macrobenchmark以及使用Profile的ProfileInstaller。</p>
 <p>使用Baseline Profile的机制可以在Android7及以上的手机上得到应用的启动加速，因为从上述知道Android7就已经开始有PGO(Profile-guided optimization)的编译方式。生成的Profile文件会打包到apk里面，并且会结合Google Play的Cloud Profile来引导AOT编译。虽然在国内基本上用不了Cloud Profile，不过Baseline Profile是可以独立于Google Play单独使用的。</p>
-<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20220629114656005.png" alt="image-20220629114656005"></p>
+<p><img src="https://raw.githubusercontent.com/shenguojun/ImageServer/master/uPic/image-20220629114656005.png" alt="image-20220629114656005" loading="lazy">
+</p>
 <p>在使用了Baseline Proflie之后，有道词典的启动速度从线上统计上看，冷启动时间有15%的提升。</p>
 <p>这篇文章主要介绍了Android Runtime的演进以及对于应用启动的影响，下一篇文章我会详细介绍关于Profile&amp;dex文件优化、Baseline Profile工具库原理，以及在实际操作上如何使用的问题，敬请大家期待一下！</p>
 <h2 id="参考">参考</h2>
@@ -429,12 +437,15 @@
           
           
 
+          
 
         
         
           <div class="blog-tags">
             <span>Tags: </span>
-            <a href="/tags/android/">android</a>&nbsp;
+            
+              <a href="/tags/android/">android</a>&nbsp;
+            
           </div>
         
 
@@ -542,14 +553,17 @@
       
         
       
-
-      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
-  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
-    <div class="toc-header">
-      <span class="toc-title">Table of Contents</span>
-      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
     </div>
-    <nav class="toc-body"><nav id="TableOfContents">
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
   <ul>
     <li>
       <ul>
@@ -568,14 +582,7 @@
     </li>
   </ul>
 </nav></nav>
-  </div>
-  <div class="toc-backdrop" id="toc-backdrop"></div>
 </div>
-
-    </div>
-  </div>
-</div>
-
     
       
 <footer>
@@ -665,16 +672,23 @@
       
 
       
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script><script> hljs.highlightAll(); </script>
-<script> $(document).ready(function() {$("pre.chroma").css("padding","0");}); </script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
 
 
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
 
 
 

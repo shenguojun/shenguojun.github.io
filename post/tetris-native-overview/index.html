@@ -1,38 +1,34 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
   <head><script>
       (function() {
         var saved = localStorage.getItem('theme');
-        var dark = false;
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
         } else if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
-        }
-        var hljsDark = document.getElementById('hljs-dark');
-        if (hljsDark) {
-          hljsDark.disabled = !dark;
         }
       })();
     </script>
 
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
  
 
 
-  <title>Tetris Native揭秘|有道词典动态化运营引擎</title>
+  
+  <title>Tetris Native揭秘|有道词典动态化运营引擎 - Lawrence&#39;s Blog</title>
 
   <meta name="description" content="
 Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业务的运营投放容器，支持跨端UI动态化发布及多种样式，助力有道词典流量变现。《Tetris Native揭秘》系列文章将详细介绍Tetris Native的设计理念和详细落地方案。">
+
+
 
 
 
@@ -134,50 +130,63 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
 <meta name="generator" content="Hugo 0.163.3">
-<link rel="alternate" href="https://shenguojun.github.io/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"><link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
     <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
+    
     <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
     <div class="d-flex align-items-center">
       
       
       
-      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
         <span class="fas fa-list"></span>
       </button>
       
       
       
       <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
-        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
         <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
         <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
       
       
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -319,42 +328,29 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 
           
 
-          <h1>TOC</h1>
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#需求分析">需求分析</a></li>
-        <li><a href="#技术选型">技术选型</a>
-          <ul>
-            <li><a href="#基于flex布局框架">基于Flex布局框架</a></li>
-            <li><a href="#基于声明式ui框架">基于声明式UI框架</a></li>
-            <li><a href="#基于原生ui框架">基于原生UI框架</a></li>
-          </ul>
-        </li>
-        <li><a href="#dsl设计">DSL设计</a></li>
-        <li><a href="#运营投放逻辑">运营投放逻辑</a></li>
-        <li><a href="#总结展望">总结展望</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
+          
+          
           <blockquote>
 <p>Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业务的运营投放容器，支持跨端UI动态化发布及多种样式，助力有道词典流量变现。《Tetris Native揭秘》系列文章将详细介绍Tetris Native的设计理念和详细落地方案。</p>
 </blockquote>
 <p>在介绍Tetris Native之前，先给Tetris打个广告。Tetris是H5低代码平台，一直以来都被有道词典广泛使用。该平台已经在我们的会员、课程、社区等业务投放页中得到应用，显著提升了运营和市场投放页面的开发迭代效率。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_10_31_mJpsAM.png" alt="WX20231031-100717 (1)"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_10_31_mJpsAM.png" alt="WX20231031-100717 (1)" loading="lazy">
+</p>
 <center>Tetris页面展示</center>
 <p>Tetris Native是一套动态化投放技术方案，旨在提升运营和广告投放效率。与Tetris不同的是，Tetris Native在客户端本地进行渲染，它属于端侧的服务驱动UI（Server-Driven UI）技术。服务端下发的数据包括图片、文本、视频和卡片等UI组件的样式布局及内容。通过服务驱动UI的方式，我们能够在客户端不需要更新版本的情况下，新增或调整现有页面的UI组件内容和布局，实现快速的运营开发迭代。</p>
 <p>我们先来一睹为快，下面是有道词典线上投放的动态化运营版面展示。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_10_30_kWXnjP.png" alt="img"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_10_30_kWXnjP.png" alt="img" loading="lazy">
+</p>
 <center>案例一：有道词典头部动态版面运营位</center>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_10_30_vxR7Ob.png" alt="首页底部运营位"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_10_30_vxR7Ob.png" alt="首页底部运营位" loading="lazy">
+</p>
 <center>案例二：有道词典底部动态版面运营位</center>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_01_yZpwEw.jpg" alt="其他位置"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_01_yZpwEw.jpg" alt="其他位置" loading="lazy">
+</p>
 <center>案例三：线上其他动态化版面展示</center>
 <p>如上述案例所示，Tetris Native已在有道词典中大量使用。就使用方式而言，针对不同的业务场景，可以有三种使用方式。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_03_dYpER1.png" alt="render-method"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_03_dYpER1.png" alt="render-method" loading="lazy">
+</p>
 <center>三种使用方式</center>
 <ol>
 <li>第一种方式：服务端下发带有业务数据的页面描述DSL，客户端进行渲染。
@@ -368,7 +364,8 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 <h2 id="需求分析">需求分析</h2>
 <p>在使用动态化投放方案之前，我们面临的主要问题是无法快速进行投放试验。由于不同的投放样式需要进行端侧开发和发布，整个流程较为耗时。尤其是在首页设计了近20种不同的投放样式时，按照传统的开发流程，需要在安卓和iOS端各开发20种样式。而且，如果日后需要对这些样式进行修改或新增，还需要进行额外的发布。显然，传统的开发方式需要转变为更加灵活的方式。总结来说，我们面临的问题主要有两个方面：一是传统开发方式无法支持运营快速进行投放试验；二是研发效率和上线流程妨碍了快速迭代的实现。</p>
 <p>运营投放具有以下特点：主要以卡片组合为投放样式，每个卡片承载不同的业务投放。一个投放版面由多种业务卡片组合而成，页面包含多个投放版面。单个业务素材会在不同样式的卡片中出现。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_06_CEuXD9.png" alt="投放示例"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_06_CEuXD9.png" alt="投放示例" loading="lazy">
+</p>
 <center>素材、卡片、版面、页面之间的关系</center>
 <p>针对上述的业务需求，因为运营投放的样式多为卡片的组合，我们可以考虑开发一套以卡片为基础的动态运营投放系统。由于我们业务的落地页基本支持deeplink的跳转方式，因此我们仅需要处理卡片的deeplink跳转以及对应的展示和点击统计逻辑即可。</p>
 <p>对于端侧，可以总结有以下的技术需求：</p>
@@ -428,7 +425,8 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 <p>在服务端驱动用户界面（Server Driver UI）的技术方案中，我们需要仔细考虑两个关键方面，即渲染引擎和领域特定语言（DSL）的选择。这两个方面的决策将直接影响我们后续的开发方案。因此，我们需要对这些方面进行深入的分析和评估，以确保最终选择的方案能够满足我们的需求并具备高度的可扩展性和灵活性。渲染引擎的选择涉及到考虑性能、跨平台支持、可定制性以及对现有技术栈的集成能力等因素。而在选择DSL语言时，我们需要评估其表达能力、易用性、可维护性以及对业务逻辑的良好支持等特性。通过深入研究和比较，我们将能够制定出一个既具备技术优势又能够满足业务需求的综合解决方案。</p>
 <h3 id="基于flex布局框架">基于Flex布局框架</h3>
 <p>开源的跨平台Flex布局引擎，例如<a href="https://github.com/facebook/yoga">facebook/yoga</a>以及<a href="https://github.com/Tencent/Taitank">Tencent/Taitank</a>，提供了底层的跨平台渲染布局引擎。利用这些引擎可以实现跨平台的动态渲染框架。使用这种技术栈比较有代表性的动态化框架有美团的<a href="https://tech.meituan.com/2019/09/19/litho-practice-in-dynamic-program-mtflexbox.html">MTFlexbox</a>以及知乎的<a href="https://zhuanlan.zhihu.com/p/64968076">Morph</a>。这些框架的整体架构逻辑如下所示。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_07_VSovpU.png" alt="flex_arch"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_07_VSovpU.png" alt="flex_arch" loading="lazy">
+</p>
 <center>基于flex跨端框架</center>
 <p>在这个框架下，由于底层依赖于Flex的跨端渲染引擎，因此所有UI布局的描述都必须采用Flex布局方式。Flex跨端布局引擎具有成熟可靠的优势，且Flex布局描述通用易懂。然而，与常规约束布局相比，将样式转化为Flex布局描述需要额外工作，并且不可避免地增加了View的层级嵌套，增加了整体DSL描述的复杂度和数据传输量。同时，<a href="https://github.com/facebook/yoga">facebook/yoga</a>以及<a href="https://github.com/Tencent/Taitank">Tencent/Taitank</a>有别于我们原生开发的View体系，在布局问题的维护和调试方面较为困难。</p>
 <h3 id="基于声明式ui框架">基于声明式UI框架</h3>
@@ -444,12 +442,14 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 <p>基于上述考虑，我们选择了基于原生的View框架作为底层布局和渲染的基础。业内有两个具有影响力的基于原生UI框架的动态化项目，分别是天猫的Tangram(<a href="https://github.com/alibaba/Tangram-Android">alibaba/Tangram-Android</a>、<a href="https://github.com/alibaba/Tangram-iOS">alibaba/Tangram-iOS</a>)以及优酷的<a href="https://github.com/alibaba/GaiaX">alibaba/GaiaX</a>。我们分别对这两个项目进行详细的分析。</p>
 <h4 id="tangram">Tangram</h4>
 <p>Tangram是阿里生态中淘宝&amp;天猫开源的动态化渲染方案。该项目的主要代码贡献发生在2017年至2019年期间，目前已停止维护。Tangram实现了基于列表的多样式卡片式布局，支持一拖N、悬浮和吸顶效果，以及轮播等卡片样式的动态化布局。它包含了JSON样式解析器、数据解析绑定器、VirtualView渲染框架、VirtualLayout（LazyScroolView for iOS）布局框架、预设组件卡片库，以及布局预览、曝光点击处理等辅助工具。整体流程可参考下图：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_08_t2b41b.png" alt="img"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_08_t2b41b.png" alt="img" loading="lazy">
+</p>
 <center>Tangram工作流程</center>
 <p>Tangram的实现思路给我们提供了有价值的启示和帮助，但它整体效果并不完全满足我们自身的业务需求。此外Tangram已处于停止维护状态，其代码逻辑庞大且复杂。因此，在Tetris Native中，我们只是借鉴了Tangram一些View生成的流程和思路，并没有基于它进行开发。</p>
 <h4 id="gaiax">GaiaX</h4>
 <p>GaiaX是阿里生态中优酷开源的跨端动态化模板引擎，配套有卡片编辑器，文档较全且在活跃迭代。目前，网易云音乐也采用该框架来实现首页的动态化。整体思路与我们的目标相似，即通过将DSL转换为相应的原生业务卡片UI控件。其实现的整体思路和方案与Tetris Native类似，也是将DSL转换为虚拟节点树，再转换为原生View树。其中DSL包含描述UI控件层级关系的Layout JSON、描述样式的CSS和描述数据的Data JSON三部分。GaiaX整体框架实现流程如下：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_09_O6Rogo.png" alt="GaiaX-arch"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_09_O6Rogo.png" alt="GaiaX-arch" loading="lazy">
+</p>
 <center>GaiaX工作流程</center>
 <p>在启动Tetris Native项目时，GaiaX还没有进入公众视野，因此我们没有基于GaiaX来开发动态化模板引擎。相比Tetris Native，GaiaX虽然有配套的卡片编辑器，但是无法和我们自己的投放系统进行结合（参考云音乐自研的投放系统）。此外，GaiaX缺乏我们业务需要的一些特性（如视频、不规则圆角、Flex布局等），同时GaiaX样式与数据分离增加了数据构造的复杂度和数据传输量，没有带来实质优势。因此我们将参考GaiaX的实现方式，吸取其中比较好的部分（如事件和JS引擎的引入），以完善和迭代Tetris Native。</p>
 <h4 id="tetris-native">Tetris Native</h4>
@@ -471,7 +471,8 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 <p>技术架构和流程概览如下图所示：</p>
 <img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_10_jcm7qz.png" alt="技术架构图" style="zoom:50%;" />
 <center>Tetris Native技术架构图</center>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_03_K5ssEk.png" alt="Tetris Native工作流程"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_03_K5ssEk.png" alt="Tetris Native工作流程" loading="lazy">
+</p>
 <center>Tetris Native工作流程</center>
 <p>详细设计方案和落地问题处理将在下一篇文章中进行详细介绍，敬请期待。</p>
 <h2 id="dsl设计">DSL设计</h2>
@@ -675,12 +676,14 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
 <p>首先，产品和运营团队会编写需要试验的所有投放样式的需求文档。设计师会根据产品需求文档设计试验投放样式的UI稿。根据UI稿，我们会生成动态版面的JSON描述。然后，在投放后台中，我们需要新增这些试验版面的投放流程。运营团队会上传图文等素材，并指定素材对应的业务落地页，生成不同样式的卡片。接着，运营团队会进入需要试验的版面，进行素材投放的编辑，并确定每个版面所需的素材组合。</p>
 <p>在设置好试验版面的素材内容后，运营团队会在投放后台系统中设置这些试验版面的投放策略。当投放策略设置完成，我们可以预览投放的页面，并将其发布到测试环境。测试团队会在测试环境中对新增样式进行测试，当测试通过后，我们就可以将其发布到线上，向用户展示。</p>
 <p>在用户浏览和点击投放试验卡片的过程中，我们会根据页面描述JSON中的统计字段自动收集和上报日志。最后，运营团队可以通过我们的日志报表查看不同版面和素材对用户点击率的影响，以便决定使用点击率更高的版面和素材。下图展示了投放流程和投放系统的测试及上线流程。</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_09_ofL5tL.png" alt="运营流程1"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_09_ofL5tL.png" alt="运营流程1" loading="lazy">
+</p>
 <center>运营投放整体流程</center>
 <p>通过引入Tetris Native动态化运营，我们成功降低了客户端开发和迭代所需的开发成本和时间投入，从而提高了运营投放的效率。此外，我们还实现了规范的自动日志上报、广告获取和自动展示上报等功能，消除了过去产品和开发团队之间繁琐的日志对接和测试验收流程，进一步加速了整体运营投放的效率。</p>
 <h2 id="总结展望">总结展望</h2>
 <p>Tetris Native经历了多个线上版本的迭代，从想法的萌生到正式立项，再发展到了目前相对稳定的阶段。在迭代过程中，我们不断提炼业务逻辑的共性，并持续优化整体框架的设计和性能。以下是Tetris Native整体开发和迭代的过程：</p>
-<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_09_wJJ50f.png" alt="tn-timeline"></p>
+<p><img src="https://cdn.jsdelivr.net/gh/shenguojun/ImageServer@master/uPic/%202023_11_09_wJJ50f.png" alt="tn-timeline" loading="lazy">
+</p>
 <center>Tetris Native 开发历程</center>
 <p>Tetris Native接下来的Roadmap会继续结合业务产品需求，继续往以下这些方面进行迭代优化</p>
 <ul>
@@ -695,6 +698,7 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
           
           
 
+          
 
         
         
@@ -797,14 +801,17 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
       
         
       
-
-      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
-  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
-    <div class="toc-header">
-      <span class="toc-title">Table of Contents</span>
-      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
     </div>
-    <nav class="toc-body"><nav id="TableOfContents">
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
   <ul>
     <li>
       <ul>
@@ -823,14 +830,7 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
     </li>
   </ul>
 </nav></nav>
-  </div>
-  <div class="toc-backdrop" id="toc-backdrop"></div>
 </div>
-
-    </div>
-  </div>
-</div>
-
     
       
 <footer>
@@ -920,16 +920,23 @@ Tetris Native是有道词典端侧动态渲染引擎，目前已作为多个业�
       
 
       
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script><script> hljs.highlightAll(); </script>
-<script> $(document).ready(function() {$("pre.chroma").css("padding","0");}); </script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
 
 
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
 
 
 

@@ -1,37 +1,33 @@
 
 
+
 <!DOCTYPE html>
-<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
   <head><script>
       (function() {
         var saved = localStorage.getItem('theme');
-        var dark = false;
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
         } else if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
-          dark = true;
-        }
-        var hljsDark = document.getElementById('hljs-dark');
-        if (hljsDark) {
-          hljsDark.disabled = !dark;
         }
       })();
     </script>
 
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
  
 
 
-  <title>Android性能分析&amp;启动优化</title>
+  
+  <title>Android性能分析&amp;启动优化 - Lawrence&#39;s Blog</title>
 
   <meta name="description" content="两年前我做过了类似的启动优化分析《如何统计Android App启动时间》和《如何优化Androd App启动速度》。两年过后，今天看来，之前说的nimbledroid工具已经需要收费，而且Android Studio自带的Android Profiler已经足够强大，并且Systrace也有了更为强大的Perfetto UI分析工具。我们是时候来重新学习一下目前性能分析的方法以及如何在分析的基础上做启动优化这个事情。转载请注明来源「Bug总柴」">
+
+
 
 
 
@@ -145,50 +141,63 @@
 
   <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
 <meta name="generator" content="Hugo 0.163.3">
-<link rel="alternate" href="https://shenguojun.github.io/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"><link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
     <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
+    
     <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
     <div class="d-flex align-items-center">
       
       
       
-      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
         <span class="fas fa-list"></span>
       </button>
       
       
       
       <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
-        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
         <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
         <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
       
       
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -330,38 +339,8 @@
 
           
 
-          <h1>TOC</h1>
-          <nav id="TableOfContents">
-  <ul>
-    <li><a href="#性能分析工具">性能分析工具</a>
-      <ul>
-        <li><a href="#android-profiler">Android Profiler</a>
-          <ul>
-            <li><a href="#配置">配置</a></li>
-            <li><a href="#cpu监控">CPU监控</a></li>
-          </ul>
-        </li>
-        <li><a href="#perfetto-ui">Perfetto UI</a>
-          <ul>
-            <li><a href="#使用过程">使用过程</a></li>
-            <li><a href="#优化例子-1">优化例子</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li><a href="#启动优化">启动优化</a>
-      <ul>
-        <li><a href="#proguard--r8">Proguard &amp; R8</a>
-          <ul>
-            <li><a href="#本地代码">本地代码</a></li>
-            <li><a href="#三方代码">三方代码</a></li>
-          </ul>
-        </li>
-        <li><a href="#参考">参考</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
+          
+          
           <p>两年前我做过了类似的启动优化分析<a href="https://www.jianshu.com/p/59a2ca7df681">《如何统计Android App启动时间》</a>和<a href="https://www.jianshu.com/p/bef74a4b6d5e">《如何优化Androd App启动速度》</a>。两年过后，今天看来，之前说的<a href="https://link.jianshu.com/?t=https://nimbledroid.com/">nimbledroid</a>工具已经需要收费，而且Android Studio自带的<a href="https://developer.android.com/studio/profile">Android Profiler</a>已经足够强大，并且<a href="%5Bhttps://developer.android.com/studio/profile/systrace/command-line?utm_campaign=app_series_systracecommandline_081616%5D(https://developer.android.com/studio/profile/systrace/command-line?utm_campaign=app_series_systracecommandline_081616)">Systrace</a>也有了更为强大的<a href="https://ui.perfetto.dev/">Perfetto UI</a>分析工具。我们是时候来重新学习一下目前性能分析的方法以及如何在分析的基础上做启动优化这个事情。转载请注明来源<a href="https://www.jianshu.com/u/b692bbf77991">「Bug总柴」</a></p>
 <h1 id="性能分析工具">性能分析工具</h1>
 <p>首先我们来学习一下如何使用性能分析的工具。我们从一个具体的例子出发，就是如何分析应用启动的性能。</p>
@@ -370,31 +349,41 @@
 <p>我们来先看看Android Profiler。为了能在应用一启动就能马上捕捉到分析数据，我们需要按照下面的步骤配置一下：</p>
 <ul>
 <li>选择 Run -&gt; Edit Configurations
-<img src="https://upload-images.jianshu.io/upload_images/2057980-f0f1a082e7635bc3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="步骤一"></li>
+<img src="https://upload-images.jianshu.io/upload_images/2057980-f0f1a082e7635bc3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="步骤一" loading="lazy">
+</li>
 <li>在设置里面选择Profiling的tab，然后选中Start recording CPU activity on startup。注意这里选择的Sample Java Methods，表示可以定位到Java代码。其他选项的含义查看<a href="https://developer.android.com/studio/profile/cpu-profiler#configurations">cpu-profiler#configurations</a>。
 如果想有更详细的信息的话，可以选中Enable advanced profiling。
-<img src="https://upload-images.jianshu.io/upload_images/2057980-0a4f9549986527d3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="步骤二"></li>
+<img src="https://upload-images.jianshu.io/upload_images/2057980-0a4f9549986527d3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="步骤二" loading="lazy">
+</li>
 <li>在配置完之后选择Run -&gt; Profiler
-<img src="https://upload-images.jianshu.io/upload_images/2057980-369db08224d529c2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="步骤三">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-369db08224d529c2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="步骤三" loading="lazy">
+
 在页面启动完成之后停止监测，可以得到启动过程的CPU、内存网络和电量消耗信息，如下图：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-91c428be3d6178b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Android Profiler"></li>
+<img src="https://upload-images.jianshu.io/upload_images/2057980-91c428be3d6178b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Android Profiler" loading="lazy">
+</li>
 </ul>
 <h3 id="cpu监控">CPU监控</h3>
 <h4 id="分析过程">分析过程</h4>
 <p>点击进入CPU模块
-<img src="https://upload-images.jianshu.io/upload_images/2057980-a0ebf79dfbf8b751.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="CPU分析">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-a0ebf79dfbf8b751.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="CPU分析" loading="lazy">
+
 可以选择线程，并看到线程的具体代码耗时。
 如以下例子
-<img src="https://upload-images.jianshu.io/upload_images/2057980-7b7dbaedcda32e72.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="CPU分析例子">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-7b7dbaedcda32e72.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="CPU分析例子" loading="lazy">
+
 绿色表示我们写的代码耗时，我们可以选择主线程进行观察。这里显示在Applicaiton onCreate过程中需要耗费620ms。其中比较耗时的方法是registerByCourseKey和initYouzanSDK。并且通过Call Chart视图不断的往下看可以看出导致这个方法耗时的具体原因
-<img src="https://upload-images.jianshu.io/upload_images/2057980-52cf7713e539ed8e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="registerByCourseKey.png">
-<img src="https://upload-images.jianshu.io/upload_images/2057980-0da5477498dd3cee.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="initYouzanSDK.png">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-52cf7713e539ed8e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="registerByCourseKey.png" loading="lazy">
+
+<img src="https://upload-images.jianshu.io/upload_images/2057980-0da5477498dd3cee.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="initYouzanSDK.png" loading="lazy">
+
 通过这样不断的往下分析，就能大致定位到启动CPU耗时的原因。下面我们举一个具体的优化例子。</p>
 <h4 id="优化例子">优化例子</h4>
 <p>优化前：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-8acf3ae8f0d1720e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="优化前">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-8acf3ae8f0d1720e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="优化前" loading="lazy">
+
 如果上图所示，在启动过程中RxBroadcast的时候带来了较大的耗时
-<img src="https://upload-images.jianshu.io/upload_images/2057980-de48ba16eb12a337.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="RxBroadcast">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-de48ba16eb12a337.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="RxBroadcast" loading="lazy">
+
 查看代码：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">private</span> <span class="k">fun</span> <span class="nf">initBroadcast</span><span class="p">()</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">val</span> <span class="py">filter</span> <span class="p">=</span> <span class="n">IntentFilter</span><span class="p">()</span>
@@ -415,45 +404,60 @@
 </span></span><span class="line"><span class="cl">    <span class="nc">LocalBroadcastManager</span><span class="p">.</span><span class="n">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">registerReceiver</span><span class="p">(</span><span class="n">broadcastReceiver</span><span class="p">,</span> <span class="n">filter</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><p>优化后重新进行启动CPU分析：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-893b5fbe03e6ca7e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="优化后">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-893b5fbe03e6ca7e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="优化后" loading="lazy">
+
 可以看出初始化的时间比优化前减少了90ms。由此我们也可以得到结论，使用RxBroadcast虽然比较炫酷，但是这是一个比较耗时的行为，因此应该尽量减少RxBroadcast的使用。</p>
 <h4 id="注意事项">注意事项</h4>
 <ul>
 <li>需要注意的是这里的耗时有些是在CPU处于Sleep状态下的。
 在Sleep状态表示CPU被其他线程占用，这个时候需要分析主线程Sleep状态下其他线程的情况。例如：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-c30f8d276113faed.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="sleep">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-c30f8d276113faed.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="sleep" loading="lazy">
+
 这里显示主线程在00:06左右的时间处于Sleeping状态，这个时候查看其他线程的CPU占用
-<img src="https://upload-images.jianshu.io/upload_images/2057980-7400f1294be77c13.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="memoryag">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-7400f1294be77c13.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="memoryag" loading="lazy">
+
 发现在MemoryAg的线程在占用CPU资源，这种情况下不应该认为对应的主线程方法耗时，而是要考虑例如内存回收或者其他线程占用了CPU资源的情况。</li>
 <li>还需要注意不是每次点击&quot;Profiler&quot;都会正常把信息记录下来，偶尔会出现应用闪退的情况，这可能是Android Studio的Bug或者是日志太大了的问题。这种情况不要灰心，多试几次就会好。</li>
 </ul>
 <h2 id="perfetto-ui">Perfetto UI</h2>
 <h3 id="使用过程">使用过程</h3>
 <p>在Android 10的手机上，开发者模式新增加了一个“系统跟踪”的功能，我们首先将开发者模式下的“系统跟踪”打开：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-0cff9d89d37264b0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="系统跟踪">
-<img src="https://upload-images.jianshu.io/upload_images/2057980-78df51155d227e26.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="开启跟踪图块">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-0cff9d89d37264b0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="系统跟踪" loading="lazy">
+
+<img src="https://upload-images.jianshu.io/upload_images/2057980-78df51155d227e26.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="开启跟踪图块" loading="lazy">
+
 我们也可以从“类别”选项中选择我们关注的信息类别：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-c3d9b2614a572f2d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="信息类别">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-c3d9b2614a572f2d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="信息类别" loading="lazy">
+
 设置完之后我们会发现下拉快捷选项多了个棒棒糖形状的图标
-<img src="https://upload-images.jianshu.io/upload_images/2057980-3f636fec85d3e486.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="系统跟踪棒棒糖">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-3f636fec85d3e486.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="系统跟踪棒棒糖" loading="lazy">
+
 这个时候杀掉我们需要调试的应用，然后点击开启棒棒糖，接着打开应用，等待应用完全打开之后，再点击一次棒棒糖，结束录制。
-<img src="https://upload-images.jianshu.io/upload_images/2057980-dc4edc32922cac6b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="开始录制">
-<img src="https://upload-images.jianshu.io/upload_images/2057980-8bf30747babe72e7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="结束录制">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-dc4edc32922cac6b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="开始录制" loading="lazy">
+
+<img src="https://upload-images.jianshu.io/upload_images/2057980-8bf30747babe72e7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="结束录制" loading="lazy">
+
 然后我们保存录制后的文件，后缀为“.perfetto-trace”
 然后我们在<a href="https://ui.perfetto.dev/">perfetto ui</a>网站上选择Open trace file上传刚刚得到的文件
-<img src="https://upload-images.jianshu.io/upload_images/2057980-a16ed8bd88228777.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto上传">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-a16ed8bd88228777.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto上传" loading="lazy">
+
 渲染之后我们可以得到类似于之前systrace的分析，通过Perfetto UI我们可以更加容易操控
-<img src="https://upload-images.jianshu.io/upload_images/2057980-ac5eb5014b953083.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Perfetto分析"></p>
+<img src="https://upload-images.jianshu.io/upload_images/2057980-ac5eb5014b953083.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Perfetto分析" loading="lazy">
+</p>
 <h4 id="分析过程-1">分析过程</h4>
 <p>首先我们需要知道，通过“系统跟踪”得到的结果是类似于在Android Studio里面Profiler选择“Trace System Calls”的结果，我们可以看到系统中所有CPU在时间轴的所有运行任务。并且我们也可以看到系统所有的进程以及进程中所有的线程任务。
-<img src="https://upload-images.jianshu.io/upload_images/2057980-3b19907607377da1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Trace System Calls">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-3b19907607377da1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Trace System Calls" loading="lazy">
+
 我们展开Perfetto UI的调试应用里面的主线程：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-b6ece0209c1c8841.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="词典主线程">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-b6ece0209c1c8841.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="词典主线程" loading="lazy">
+
 可以看到线程中每个步骤的耗时。我们可以通过不断的放大来查看每个时间段的系统调用。</p>
 <h3 id="优化例子-1">优化例子</h3>
 <p>优化前：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-a98b3e274252361e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto优化前 inflate"></p>
-<p><img src="https://upload-images.jianshu.io/upload_images/2057980-d98c1bfc4210db04.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto优化前">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-a98b3e274252361e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto优化前 inflate" loading="lazy">
+</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/2057980-d98c1bfc4210db04.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto优化前" loading="lazy">
+
 可以看出在首页inflate的过程中，有个一个“bg_simple_dict_blueriver.jpg”的图标耗时了29ms加载。分析其所在的代码：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;ImageView</span>
 </span></span><span class="line"><span class="cl">    <span class="na">android:id=</span><span class="s">&#34;@+id/iv_simple_dict_bg&#34;</span>
@@ -469,13 +473,16 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl">tools:src=&#34;@drawable/bg_simple_dict_blueriver&#34;
 </span></span></code></pre></div><p>更好的办法也可以将ImageView改为ViewStub引入，在有需要的时候再渲染出来，节省布局渲染时间。
 优化后：
-<img src="https://upload-images.jianshu.io/upload_images/2057980-097934e9b441e617.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto 优化后">
+<img src="https://upload-images.jianshu.io/upload_images/2057980-097934e9b441e617.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="perfetto 优化后" loading="lazy">
+
 可以看出，在优化后inflate的时间由原来的118ms降低到了103ms，并且在inflate过程中也没有了bg_simple_dict_blueriver.jpg图片加载的过程。</p>
 <h1 id="启动优化">启动优化</h1>
 <p>有了以上的Sample Java Methods以及Trace System Calls分析，我们可以得到从宏观代码层面以及微观CPU执行层面的启动任务耗时。</p>
 <h2 id="proguard--r8">Proguard &amp; R8</h2>
-<p><img src="https://upload-images.jianshu.io/upload_images/2057980-9bdaf2ba5781b98f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Proguard">
-<img src="https://upload-images.jianshu.io/upload_images/2057980-5eaab032fae0da01.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="R8"></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/2057980-9bdaf2ba5781b98f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Proguard" loading="lazy">
+
+<img src="https://upload-images.jianshu.io/upload_images/2057980-5eaab032fae0da01.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="R8" loading="lazy">
+</p>
 <p>除了业务的懒加载处理之外，我们可以看到dex文件的加载时间占据了大部分的启动时间。dex的加载时间跟代码量级有关。由于长期的历史引入了大量了第三方库以及本身业务增长带来的代码量增加，我们dex加载的速度也越来越慢。为了解决dex加载慢的问题，我们可以通过两个方面：首先是处理对dex加载有较大影响的加固过程，这个可以跟杭研进行沟通处理。第二就是在代码中加入代码压缩和混淆。</p>
 <p>代码压缩和混淆可以使得dex文件变小，从而减少dex文件加载的时间。但是从零开始加入代码压缩和混淆是一个非常艰巨的过程，因为代码压缩和混淆后会导致很容易发生ClassNotFoundException以及NoSuchMethodError，并且会对诸如push、序列化等依赖类名以及属性名的代码失效。加入代码压缩和混淆需要额外的细心和较大的工作量。</p>
 <p>在加入代码压缩和混淆的过程中，我们总结了以下的方法步骤：</p>
@@ -511,12 +518,15 @@
           
           
 
+          
 
         
         
           <div class="blog-tags">
             <span>Tags: </span>
-            <a href="/tags/android/">android</a>&nbsp;
+            
+              <a href="/tags/android/">android</a>&nbsp;
+            
           </div>
         
 
@@ -624,14 +634,17 @@
       
         
       
-
-      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
-  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
-    <div class="toc-header">
-      <span class="toc-title">Table of Contents</span>
-      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
     </div>
-    <nav class="toc-body"><nav id="TableOfContents">
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
   <ul>
     <li><a href="#性能分析工具">性能分析工具</a>
       <ul>
@@ -662,14 +675,7 @@
     </li>
   </ul>
 </nav></nav>
-  </div>
-  <div class="toc-backdrop" id="toc-backdrop"></div>
 </div>
-
-    </div>
-  </div>
-</div>
-
     
       
 <footer>
@@ -759,16 +765,23 @@
       
 
       
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script><script> hljs.highlightAll(); </script>
-<script> $(document).ready(function() {$("pre.chroma").css("padding","0");}); </script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
 
 
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
 
 
 
