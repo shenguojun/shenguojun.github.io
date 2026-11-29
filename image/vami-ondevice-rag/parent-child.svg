@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="533pt" height="627pt" viewBox="0.00 0.00 533.08 626.84" role="img" aria-label="父子切片流程">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 601.64)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-601.64 507.88,-601.64 507.88,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="156.88" y="-551.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">索引用子片段 · 回答用父正文</text>
+
+<g id="node1" class="node">
+<title>doc</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M361.68,-545.94C361.68,-545.94 120,-545.94 120,-545.94 114,-545.94 108,-539.94 108,-533.94 108,-533.94 108,-497.4 108,-497.4 108,-491.4 114,-485.4 120,-485.4 120,-485.4 361.68,-485.4 361.68,-485.4 367.68,-485.4 373.68,-491.4 373.68,-497.4 373.68,-497.4 373.68,-533.94 373.68,-533.94 373.68,-539.94 367.68,-545.94 361.68,-545.94" />
+<text text-anchor="middle" x="240.84" y="-517.32" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">带结构的段落</text>
+<text text-anchor="middle" x="240.84" y="-498.57" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">同标题路径、同页段落先合并</text>
+</g>
+
+<g id="node2" class="node">
+<title>parent</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M344.43,-453.4C344.43,-453.4 137.25,-453.4 137.25,-453.4 131.25,-453.4 125.25,-447.4 125.25,-441.4 125.25,-441.4 125.25,-404.86 125.25,-404.86 125.25,-398.86 131.25,-392.86 137.25,-392.86 137.25,-392.86 344.43,-392.86 344.43,-392.86 350.43,-392.86 356.43,-398.86 356.43,-404.86 356.43,-404.86 356.43,-441.4 356.43,-441.4 356.43,-447.4 350.43,-453.4 344.43,-453.4" />
+<text text-anchor="middle" x="240.84" y="-424.78" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">父切片 · 约 800 字符</text>
+<text text-anchor="middle" x="240.84" y="-406.03" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">保存正文 + layout_path</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>doc-&gt;parent</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M240.84,-485.11C240.84,-485.11 240.84,-463.06 240.84,-463.06" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="243.12,-463.06 240.84,-456.56 238.57,-463.06 243.12,-463.06" />
+</g>
+
+<g id="node3" class="node">
+<title>c1</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M217.68,-360.86C217.68,-360.86 12,-360.86 12,-360.86 6,-360.86 0,-354.86 0,-348.86 0,-348.86 0,-312.32 0,-312.32 0,-306.32 6,-300.32 12,-300.32 12,-300.32 217.68,-300.32 217.68,-300.32 223.68,-300.32 229.68,-306.32 229.68,-312.32 229.68,-312.32 229.68,-348.86 229.68,-348.86 229.68,-354.86 223.68,-360.86 217.68,-360.86" />
+<text text-anchor="middle" x="114.84" y="-332.24" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">子切片 A</text>
+<text text-anchor="middle" x="114.84" y="-313.49" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">路径前缀 + 约 200 字符</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>parent-&gt;c1</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M177.47,-392.06C177.47,-392.06 177.47,-369.88 177.47,-369.88" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="179.74,-369.88 177.47,-363.38 175.19,-369.88 179.74,-369.88" />
+</g>
+
+<g id="node4" class="node">
+<title>c2</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M470.68,-360.86C470.68,-360.86 265,-360.86 265,-360.86 259,-360.86 253,-354.86 253,-348.86 253,-348.86 253,-312.32 253,-312.32 253,-306.32 259,-300.32 265,-300.32 265,-300.32 470.68,-300.32 470.68,-300.32 476.68,-300.32 482.68,-306.32 482.68,-312.32 482.68,-312.32 482.68,-348.86 482.68,-348.86 482.68,-354.86 476.68,-360.86 470.68,-360.86" />
+<text text-anchor="middle" x="367.84" y="-332.24" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">子切片 B</text>
+<text text-anchor="middle" x="367.84" y="-313.49" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">路径前缀 + 约 200 字符</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>parent-&gt;c2</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M304.72,-392.06C304.72,-392.06 304.72,-369.88 304.72,-369.88" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="306.99,-369.88 304.72,-363.38 302.44,-369.88 306.99,-369.88" />
+</g>
+
+<g id="node5" class="node">
+<title>index</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M338.81,-260.75C338.81,-264.93 294.9,-268.32 240.84,-268.32 186.78,-268.32 142.88,-264.93 142.88,-260.75 142.88,-260.75 142.88,-192.65 142.88,-192.65 142.88,-188.47 186.78,-185.08 240.84,-185.08 294.9,-185.08 338.81,-188.47 338.81,-192.65 338.81,-192.65 338.81,-260.75 338.81,-260.75" />
+<path fill="none" stroke="#cdd3dd" stroke-width="1.2" d="M338.81,-260.75C338.81,-256.58 294.9,-253.19 240.84,-253.19 186.78,-253.19 142.88,-256.58 142.88,-260.75" />
+<text text-anchor="middle" x="240.84" y="-228.35" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">全文索引 / 向量索引</text>
+<text text-anchor="middle" x="240.84" y="-209.6" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">命中 child_id</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>c1-&gt;index</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M186.28,-299.98C186.28,-299.98 186.28,-277.41 186.28,-277.41" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="188.55,-277.41 186.28,-270.91 184,-277.41 188.55,-277.41" />
+</g>
+
+<g id="edge5" class="edge">
+<title>c2-&gt;index</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M295.9,-299.98C295.9,-299.98 295.9,-277.41 295.9,-277.41" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="298.18,-277.41 295.9,-270.91 293.63,-277.41 298.18,-277.41" />
+</g>
+
+<g id="node6" class="node">
+<title>restore</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M355.68,-153.08C355.68,-153.08 126,-153.08 126,-153.08 120,-153.08 114,-147.08 114,-141.08 114,-141.08 114,-104.54 114,-104.54 114,-98.54 120,-92.54 126,-92.54 126,-92.54 355.68,-92.54 355.68,-92.54 361.68,-92.54 367.68,-98.54 367.68,-104.54 367.68,-104.54 367.68,-141.08 367.68,-141.08 367.68,-147.08 361.68,-153.08 355.68,-153.08" />
+<text text-anchor="middle" x="240.84" y="-124.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">通过 parent_id 回取父正文</text>
+<text text-anchor="middle" x="240.84" y="-105.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">同一父片段只加入一次</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>index-&gt;restore</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M240.84,-184.74C240.84,-184.74 240.84,-162.19 240.84,-162.19" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="243.12,-162.19 240.84,-155.69 238.57,-162.19 243.12,-162.19" />
+</g>
+
+<g id="node7" class="node">
+<title>prompt</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M358.68,-60.54C358.68,-60.54 123,-60.54 123,-60.54 117,-60.54 111,-54.54 111,-48.54 111,-48.54 111,-12 111,-12 111,-6 117,0 123,0 123,0 358.68,0 358.68,0 364.68,0 370.68,-6 370.68,-12 370.68,-12 370.68,-48.54 370.68,-48.54 370.68,-54.54 364.68,-60.54 358.68,-60.54" />
+<text text-anchor="middle" x="240.84" y="-31.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">文件名 + 标题路径 + 父正文</text>
+<text text-anchor="middle" x="240.84" y="-13.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">交给本地生成模型</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>restore-&gt;prompt</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M240.84,-92.25C240.84,-92.25 240.84,-69.57 240.84,-69.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="243.12,-69.57 240.84,-63.07 238.57,-69.57 243.12,-69.57" />
+</g>
+</g>
+</svg>

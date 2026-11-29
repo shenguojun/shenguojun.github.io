@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="一次文档提问 · 三路候选召回";
+query [label="用户问题 + 选中文档范围", fillcolor="#E7EEFE"];
+classify [label="本地模型分类与关键词扩展\n闲聊绕过检索；失败仍用原问题"];
+fts [label="原始问题 FTS\n短语优先 / 关键词回退"];
+expanded [label="扩展词 FTS\n清理词项 / OR 查询"];
+vector [label="原问题向量召回\n有向量时启用 / Top-30"];
+rrf [label="RRF 多路合并\n以 childId 汇总倒数名次", color="#BA0035", penwidth=2, fillcolor="#FFF0F4"];
+rerank [label="规则重排 · 父片段去重\n跨文档轮询 / 最多 20 个候选"];
+context [label="按 token 预算构建上下文\n回取父正文 / 补充兜底资料"];
+llm [label="Gemma 4 E4B 本地回答\n流式返回界面", fillcolor="#E7EEFE"];
+query -> classify; classify -> fts; classify -> expanded; classify -> vector;
+fts -> rrf; expanded -> rrf; vector -> rrf;
+rrf -> rerank; rerank -> context; context -> llm;
+{rank=same; fts; expanded; vector;}
+
+}

@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="索引用子片段 · 回答用父正文";
+doc [label="带结构的段落\n同标题路径、同页段落先合并", fillcolor="#E7EEFE"];
+parent [label="父切片 · 约 800 字符\n保存正文 + layout_path", penwidth=2, color="#BA0035", fillcolor="#FFF0F4"];
+c1 [label="子切片 A\n路径前缀 + 约 200 字符"];
+c2 [label="子切片 B\n路径前缀 + 约 200 字符"];
+index [label="全文索引 / 向量索引\n命中 child_id", shape=cylinder];
+restore [label="通过 parent_id 回取父正文\n同一父片段只加入一次"];
+prompt [label="文件名 + 标题路径 + 父正文\n交给本地生成模型", fillcolor="#E7EEFE"];
+doc -> parent; parent -> c1; parent -> c2; c1 -> index; c2 -> index; index -> restore; restore -> prompt;
+{rank=same; c1; c2;}
+
+}

@@ -60,63 +60,63 @@
         "itemListElement": [
           {
             "@type": "ListItem",
-            "name": "Tetris Native揭秘|有道词典动态化运营引擎",
+            "name": "Vami实现详解|Android端侧RAG的设计与实现",
             "position": 1,
+            "url": "https://shenguojun.github.io/post/vami-ondevice-rag/"
+          },
+          {
+            "@type": "ListItem",
+            "name": "Tetris Native揭秘|有道词典动态化运营引擎",
+            "position": 2,
             "url": "https://shenguojun.github.io/post/tetris-native-overview/"
           },
           {
             "@type": "ListItem",
             "name": "Flutter入门1——Dart语言基础",
-            "position": 2,
+            "position": 3,
             "url": "https://shenguojun.github.io/post/flutter-dart/"
           },
           {
             "@type": "ListItem",
             "name": "深入理解Android Runtime",
-            "position": 3,
+            "position": 4,
             "url": "https://shenguojun.github.io/post/android_runtime/"
           },
           {
             "@type": "ListItem",
             "name": "TargetsdkVersion 升级31（Android12）适配",
-            "position": 4,
+            "position": 5,
             "url": "https://shenguojun.github.io/post/targetsdk31/"
           },
           {
             "@type": "ListItem",
             "name": "Kotlin升级1.5版本synthetic引发的血案分析",
-            "position": 5,
+            "position": 6,
             "url": "https://shenguojun.github.io/post/kotlin_synthetic/"
           },
           {
             "@type": "ListItem",
             "name": "Android深色模式适配原理分析",
-            "position": 6,
+            "position": 7,
             "url": "https://shenguojun.github.io/post/android-dark-mode/"
           },
           {
             "@type": "ListItem",
             "name": "Flutter学习笔记——用户界面",
-            "position": 7,
+            "position": 8,
             "url": "https://shenguojun.github.io/post/flutter-learning-note/"
           },
           {
             "@type": "ListItem",
             "name": "Android性能分析\u0026启动优化",
-            "position": 8,
+            "position": 9,
             "url": "https://shenguojun.github.io/post/android-profile/"
           },
           {
             "@type": "ListItem",
             "name": "单元测试之JUnit4",
-            "position": 9,
-            "url": "https://shenguojun.github.io/post/unittest/"
-          },
-          {
-            "@type": "ListItem",
-            "name": "Databinding subModule library 爬坑",
             "position": 10,
-            "url": "https://shenguojun.github.io/post/databinding-submodule/"
+            "url": "https://shenguojun.github.io/post/unittest/"
           }
         ],
         "numberOfItems": 10
@@ -304,6 +304,93 @@
         
         <div class="posts-list">
           
+          
+            <article class="post-preview">
+    <a href="/post/vami-ondevice-rag/">
+        <h2 class="post-title">Vami实现详解|Android端侧RAG的设计与实现</h2>
+        
+    </a>
+
+    <p class="post-meta">
+        <span class="post-meta">
+  
+  
+  
+  
+     
+  
+  
+  
+    <i class="fas fa-calendar"></i>&nbsp;Posted on November 29, 2026
+    
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+    <i class="fas fa-clock"></i>&nbsp;9&nbsp;min
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+    <i class="fas fa-book"></i>&nbsp;4202&nbsp;words
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+  
+  
+</span>
+
+    </p>
+    <div class="post-entry-container">
+        
+        
+        
+        <div class="post-entry">
+            
+            
+            
+            
+            
+            
+            <p>好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。</p>
+<p>市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。</p>
+<p>下面先来看一下应用的使用效果。</p>
+<p><img src="/image/vami-ondevice-rag/vami-demo.gif" alt="Vami本地文档导入与问答演示" loading="lazy">
+</p>
+<center>文档导入与问答演示，经过剪辑并以约4倍速播放</center>
+<p>Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。</p>
+            <a href="/post/vami-ondevice-rag/" class="post-read-more">[Read More]</a>
+            
+        </div>
+    </div>
+
+    
+    <div class="blog-tags">
+        
+        
+        <span class="blog-tags-label">Tags: </span>
+        
+        <a href="/tags/android/">Android</a>&nbsp;
+        
+        <a href="/tags/rag/">RAG</a>&nbsp;
+        
+        <a href="/tags/%E7%AB%AF%E4%BE%A7ai/">端侧AI</a>&nbsp;
+        
+        <a href="/tags/litert-lm/">LiteRT-LM</a>&nbsp;
+        
+        
+    </div>
+    
+
+</article>
+
           
             <article class="post-preview">
     <a href="/post/tetris-native-overview/">
@@ -515,7 +602,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -591,7 +678,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -670,7 +757,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -748,7 +835,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -1183,7 +1270,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -1259,83 +1346,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
-        
-        
-    </div>
-    
-
-</article>
-
-          
-            <article class="post-preview">
-    <a href="/post/databinding-submodule/">
-        <h2 class="post-title">Databinding subModule library 爬坑</h2>
-        
-    </a>
-
-    <p class="post-meta">
-        <span class="post-meta">
-  
-  
-  
-  
-     
-  
-  
-  
-    <i class="fas fa-calendar"></i>&nbsp;Posted on April 12, 2019
-    
-    
-  
-  
-    
-      &nbsp;|&nbsp;
-    
-    <i class="fas fa-clock"></i>&nbsp;7&nbsp;min
-    
-  
-  
-    
-      &nbsp;|&nbsp;
-    
-    <i class="fas fa-book"></i>&nbsp;3354&nbsp;words
-    
-  
-  
-    
-      &nbsp;|&nbsp;
-    <i class="fas fa-user"></i>&nbsp;申国骏
-  
-  
-</span>
-
-    </p>
-    <div class="post-entry-container">
-        
-        
-        
-        <div class="post-entry">
-            
-            
-            
-            
-            
-            
-            <h1 id="问题描述">问题描述</h1>
-<p>最近把gradle的‘com.android.tools.build:gradle’升级到3.2.1，升级之后dataBinding出错了，编译通过，但是运行时报了一个错误<code>java.lang.ClassCastException: com.youdao.dict.databinding.FragmentYdliveBindingImpl cannot be cast to com.youdao.ydliveplayer.databinding.FragmentYdliveBinding</code>。转载请注明来源<a href="https://www.jianshu.com/u/b692bbf77991">「Bug总柴」</a></p>
-            <a href="/post/databinding-submodule/" class="post-read-more">[Read More]</a>
-            
-        </div>
-    </div>
-
-    
-    <div class="blog-tags">
-        
-        
-        <span class="blog-tags-label">Tags: </span>
-        
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -1366,7 +1377,7 @@
     <span class="offcanvas-title toc-title" id="toc-title">Posts</span>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
   </div>
-  <nav class="offcanvas-body toc-body"><ul class="toc-post-list"><li><a href="/post/tetris-native-overview/">Tetris Native揭秘|有道词典动态化运营引擎</a></li><li><a href="/post/flutter-dart/">Flutter入门1——Dart语言基础</a></li><li><a href="/post/android_runtime/">深入理解Android Runtime</a></li><li><a href="/post/targetsdk31/">TargetsdkVersion 升级31（Android12）适配</a></li><li><a href="/post/kotlin_synthetic/">Kotlin升级1.5版本synthetic引发的血案分析</a></li><li><a href="/post/android-dark-mode/">Android深色模式适配原理分析</a></li><li><a href="/post/flutter-learning-note/">Flutter学习笔记——用户界面</a></li><li><a href="/post/android-profile/">Android性能分析&amp;启动优化</a></li><li><a href="/post/unittest/">单元测试之JUnit4</a></li><li><a href="/post/databinding-submodule/">Databinding subModule library 爬坑</a></li><li><a href="/post/dagger2-annotation/">Dagger2注解大全</a></li><li><a href="/post/android-pinned-shortcut/">Android create pinned shortcut创建桌面快捷方式</a></li><li><a href="/post/android-vesrion-adaptive/">targetSdkVersion升级到28一些修改的地方</a></li><li><a href="/post/kotlin-good-part/">Kotlin精髓</a></li><li><a href="/post/android-deeplink/">记录一次Android Deeplink跳转失败问题修复</a></li><li><a href="/post/targetsdkversion/">targetSdkVersion升级到28一些修改的地方</a></li><li><a href="/post/android-startup-speedup/">如何优化Androd App启动速度</a></li><li><a href="/post/android-startup-time-analyze/">如何统计Android App启动时间</a></li><li><a href="/post/my-first-post/">第一篇发布到github的博客</a></li></ul></nav>
+  <nav class="offcanvas-body toc-body"><ul class="toc-post-list"><li><a href="/post/vami-ondevice-rag/">Vami实现详解|Android端侧RAG的设计与实现</a></li><li><a href="/post/tetris-native-overview/">Tetris Native揭秘|有道词典动态化运营引擎</a></li><li><a href="/post/flutter-dart/">Flutter入门1——Dart语言基础</a></li><li><a href="/post/android_runtime/">深入理解Android Runtime</a></li><li><a href="/post/targetsdk31/">TargetsdkVersion 升级31（Android12）适配</a></li><li><a href="/post/kotlin_synthetic/">Kotlin升级1.5版本synthetic引发的血案分析</a></li><li><a href="/post/android-dark-mode/">Android深色模式适配原理分析</a></li><li><a href="/post/flutter-learning-note/">Flutter学习笔记——用户界面</a></li><li><a href="/post/android-profile/">Android性能分析&amp;启动优化</a></li><li><a href="/post/unittest/">单元测试之JUnit4</a></li><li><a href="/post/databinding-submodule/">Databinding subModule library 爬坑</a></li><li><a href="/post/dagger2-annotation/">Dagger2注解大全</a></li><li><a href="/post/android-pinned-shortcut/">Android create pinned shortcut创建桌面快捷方式</a></li><li><a href="/post/android-vesrion-adaptive/">targetSdkVersion升级到28一些修改的地方</a></li><li><a href="/post/kotlin-good-part/">Kotlin精髓</a></li><li><a href="/post/android-deeplink/">记录一次Android Deeplink跳转失败问题修复</a></li><li><a href="/post/targetsdkversion/">targetSdkVersion升级到28一些修改的地方</a></li><li><a href="/post/android-startup-speedup/">如何优化Androd App启动速度</a></li><li><a href="/post/android-startup-time-analyze/">如何统计Android App启动时间</a></li><li><a href="/post/my-first-post/">第一篇发布到github的博客</a></li></ul></nav>
 </div>
     
       

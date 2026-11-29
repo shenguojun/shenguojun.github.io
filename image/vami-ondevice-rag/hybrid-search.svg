@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="728pt" height="678pt" viewBox="0.00 0.00 728.33 677.93" role="img" aria-label="三路混合检索流程">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 652.73)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-652.73 703.13,-652.73 703.13,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="156.88" y="-602.63" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">一次文档提问 · 三路候选召回</text>
+
+<g id="node1" class="node">
+<title>query</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M438.81,-597.03C438.81,-597.03 227.13,-597.03 227.13,-597.03 221.13,-597.03 215.13,-591.03 215.13,-585.03 215.13,-585.03 215.13,-567.24 215.13,-567.24 215.13,-561.24 221.13,-555.24 227.13,-555.24 227.13,-555.24 438.81,-555.24 438.81,-555.24 444.81,-555.24 450.81,-561.24 450.81,-567.24 450.81,-567.24 450.81,-585.03 450.81,-585.03 450.81,-591.03 444.81,-597.03 438.81,-597.03" />
+<text text-anchor="middle" x="332.97" y="-568.41" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">用户问题 + 选中文档范围</text>
+</g>
+
+<g id="node2" class="node">
+<title>classify</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M462.81,-523.24C462.81,-523.24 203.12,-523.24 203.12,-523.24 197.12,-523.24 191.13,-517.24 191.13,-511.24 191.13,-511.24 191.13,-474.7 191.13,-474.7 191.13,-468.7 197.13,-462.7 203.13,-462.7 203.13,-462.7 462.81,-462.7 462.81,-462.7 468.81,-462.7 474.81,-468.7 474.81,-474.7 474.81,-474.7 474.81,-511.24 474.81,-511.24 474.81,-517.24 468.81,-523.24 462.81,-523.24" />
+<text text-anchor="middle" x="332.97" y="-494.62" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">本地模型分类与关键词扩展</text>
+<text text-anchor="middle" x="332.97" y="-475.87" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">闲聊绕过检索；失败仍用原问题</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>query-&gt;classify</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M332.97,-555.15C332.97,-555.15 332.97,-532.46 332.97,-532.46" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="335.24,-532.46 332.97,-525.96 330.69,-532.46 335.24,-532.46" />
+</g>
+
+<g id="node3" class="node">
+<title>fts</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M201.93,-430.7C201.93,-430.7 12,-430.7 12,-430.7 6,-430.7 0,-424.7 0,-418.7 0,-418.7 0,-382.16 0,-382.16 0,-376.16 6,-370.16 12,-370.16 12,-370.16 201.93,-370.16 201.93,-370.16 207.93,-370.16 213.93,-376.16 213.93,-382.16 213.93,-382.16 213.93,-418.7 213.93,-418.7 213.93,-424.7 207.93,-430.7 201.93,-430.7" />
+<text text-anchor="middle" x="106.97" y="-402.08" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">原始问题 FTS</text>
+<text text-anchor="middle" x="106.97" y="-383.33" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">短语优先 / 关键词回退</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>classify-&gt;fts</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M202.53,-462.41C202.53,-462.41 202.53,-439.73 202.53,-439.73" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="204.8,-439.73 202.53,-433.23 200.25,-439.73 204.8,-439.73" />
+</g>
+
+<g id="node4" class="node">
+<title>expanded</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M417.43,-430.7C417.43,-430.7 248.5,-430.7 248.5,-430.7 242.5,-430.7 236.5,-424.7 236.5,-418.7 236.5,-418.7 236.5,-382.16 236.5,-382.16 236.5,-376.16 242.5,-370.16 248.5,-370.16 248.5,-370.16 417.43,-370.16 417.43,-370.16 423.43,-370.16 429.43,-376.16 429.43,-382.16 429.43,-382.16 429.43,-418.7 429.43,-418.7 429.43,-424.7 423.43,-430.7 417.43,-430.7" />
+<text text-anchor="middle" x="332.97" y="-402.08" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">扩展词 FTS</text>
+<text text-anchor="middle" x="332.97" y="-383.33" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">清理词项 / OR 查询</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>classify-&gt;expanded</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M332.97,-462.41C332.97,-462.41 332.97,-439.73 332.97,-439.73" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="335.24,-439.73 332.97,-433.23 330.69,-439.73 335.24,-439.73" />
+</g>
+
+<g id="node5" class="node">
+<title>vector</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M665.93,-430.7C665.93,-430.7 464,-430.7 464,-430.7 458,-430.7 452,-424.7 452,-418.7 452,-418.7 452,-382.16 452,-382.16 452,-376.16 458,-370.16 464,-370.16 464,-370.16 665.93,-370.16 665.93,-370.16 671.93,-370.16 677.93,-376.16 677.93,-382.16 677.93,-382.16 677.93,-418.7 677.93,-418.7 677.93,-424.7 671.93,-430.7 665.93,-430.7" />
+<text text-anchor="middle" x="564.97" y="-402.08" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">原问题向量召回</text>
+<text text-anchor="middle" x="564.97" y="-383.33" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">有向量时启用 / Top-30</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>classify-&gt;vector</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M463.4,-462.41C463.4,-462.41 463.4,-439.73 463.4,-439.73" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="465.68,-439.73 463.4,-433.23 461.13,-439.73 465.68,-439.73" />
+</g>
+
+<g id="node6" class="node">
+<title>rrf</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M435.43,-338.16C435.43,-338.16 230.5,-338.16 230.5,-338.16 224.5,-338.16 218.5,-332.16 218.5,-326.16 218.5,-326.16 218.5,-289.62 218.5,-289.62 218.5,-283.62 224.5,-277.62 230.5,-277.62 230.5,-277.62 435.43,-277.62 435.43,-277.62 441.43,-277.62 447.43,-283.62 447.43,-289.62 447.43,-289.62 447.43,-326.16 447.43,-326.16 447.43,-332.16 441.43,-338.16 435.43,-338.16" />
+<text text-anchor="middle" x="332.97" y="-309.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">RRF 多路合并</text>
+<text text-anchor="middle" x="332.97" y="-290.79" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">以 childId 汇总倒数名次</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>fts-&gt;rrf</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M206.47,-369.91C206.47,-342.99 206.47,-308 206.47,-308 206.47,-308 208.92,-308 208.92,-308" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="208.92,-310.28 215.42,-308 208.92,-305.73 208.92,-310.28" />
+</g>
+
+<g id="edge6" class="edge">
+<title>expanded-&gt;rrf</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M332.97,-369.87C332.97,-369.87 332.97,-347.82 332.97,-347.82" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="335.24,-347.82 332.97,-341.32 330.69,-347.82 335.24,-347.82" />
+</g>
+
+<g id="edge7" class="edge">
+<title>vector-&gt;rrf</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M459.47,-369.91C459.47,-342.99 459.47,-308 459.47,-308 459.47,-308 457.01,-308 457.01,-308" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="457.01,-305.73 450.51,-308 457.01,-310.28 457.01,-305.73" />
+</g>
+
+<g id="node7" class="node">
+<title>rerank</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M454.93,-245.62C454.93,-245.62 211,-245.62 211,-245.62 205,-245.62 199,-239.62 199,-233.62 199,-233.62 199,-197.08 199,-197.08 199,-191.08 205,-185.08 211,-185.08 211,-185.08 454.93,-185.08 454.93,-185.08 460.93,-185.08 466.93,-191.08 466.93,-197.08 466.93,-197.08 466.93,-233.62 466.93,-233.62 466.93,-239.62 460.93,-245.62 454.93,-245.62" />
+<text text-anchor="middle" x="332.97" y="-217" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">规则重排 · 父片段去重</text>
+<text text-anchor="middle" x="332.97" y="-198.25" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">跨文档轮询 / 最多 20 个候选</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>rrf-&gt;rerank</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M332.97,-276.82C332.97,-276.82 332.97,-254.64 332.97,-254.64" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="335.24,-254.64 332.97,-248.14 330.69,-254.64 335.24,-254.64" />
+</g>
+
+<g id="node8" class="node">
+<title>context</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M445.93,-153.08C445.93,-153.08 220,-153.08 220,-153.08 214,-153.08 208,-147.08 208,-141.08 208,-141.08 208,-104.54 208,-104.54 208,-98.54 214,-92.54 220,-92.54 220,-92.54 445.93,-92.54 445.93,-92.54 451.93,-92.54 457.93,-98.54 457.93,-104.54 457.93,-104.54 457.93,-141.08 457.93,-141.08 457.93,-147.08 451.93,-153.08 445.93,-153.08" />
+<text text-anchor="middle" x="332.97" y="-124.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">按 token 预算构建上下文</text>
+<text text-anchor="middle" x="332.97" y="-105.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">回取父正文 / 补充兜底资料</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>rerank-&gt;context</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M332.97,-184.79C332.97,-184.79 332.97,-162.11 332.97,-162.11" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="335.24,-162.11 332.97,-155.61 330.69,-162.11 335.24,-162.11" />
+</g>
+
+<g id="node9" class="node">
+<title>llm</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M439.56,-60.54C439.56,-60.54 226.38,-60.54 226.38,-60.54 220.38,-60.54 214.38,-54.54 214.38,-48.54 214.38,-48.54 214.38,-12 214.38,-12 214.38,-6 220.38,0 226.38,0 226.38,0 439.56,0 439.56,0 445.56,0 451.56,-6 451.56,-12 451.56,-12 451.56,-48.54 451.56,-48.54 451.56,-54.54 445.56,-60.54 439.56,-60.54" />
+<text text-anchor="middle" x="332.97" y="-31.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">Gemma 4 E4B 本地回答</text>
+<text text-anchor="middle" x="332.97" y="-13.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">流式返回界面</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>context-&gt;llm</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M332.97,-92.25C332.97,-92.25 332.97,-69.57 332.97,-69.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="335.24,-69.57 332.97,-63.07 330.69,-69.57 335.24,-69.57" />
+</g>
+</g>
+</svg>

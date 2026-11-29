@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="795pt" height="423pt" viewBox="0.00 0.00 794.96 423.01" role="img" aria-label="Vami五模块架构">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 397.81)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-397.81 769.76,-397.81 769.76,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="150.5" y="-347.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">Vami · 本地 RAG 模块架构</text>
+
+<g id="node1" class="node">
+<title>input</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M341.31,-342.11C341.31,-342.11 51.62,-342.11 51.62,-342.11 45.62,-342.11 39.63,-336.11 39.63,-330.11 39.63,-330.11 39.63,-312.32 39.63,-312.32 39.63,-306.32 45.63,-300.32 51.63,-300.32 51.63,-300.32 341.31,-300.32 341.31,-300.32 347.31,-300.32 353.31,-306.32 353.31,-312.32 353.31,-312.32 353.31,-330.11 353.31,-330.11 353.31,-336.11 347.31,-342.11 341.31,-342.11" />
+<text text-anchor="middle" x="196.47" y="-313.49" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">PDF / Office / Markdown / TXT</text>
+</g>
+
+<g id="node2" class="node">
+<title>parser</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M322.56,-268.32C322.56,-268.32 70.38,-268.32 70.38,-268.32 64.38,-268.32 58.38,-262.32 58.38,-256.32 58.38,-256.32 58.38,-219.78 58.38,-219.78 58.38,-213.78 64.38,-207.78 70.38,-207.78 70.38,-207.78 322.56,-207.78 322.56,-207.78 328.56,-207.78 334.56,-213.78 334.56,-219.78 334.56,-219.78 334.56,-256.32 334.56,-256.32 334.56,-262.32 328.56,-268.32 322.56,-268.32" />
+<text text-anchor="middle" x="196.47" y="-239.7" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">:fileparser</text>
+<text text-anchor="middle" x="196.47" y="-220.95" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">文档解析 · 标题路径 · OCR</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>input-&gt;parser</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M196.47,-300.23C196.47,-300.23 196.47,-277.55 196.47,-277.55" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="198.74,-277.55 196.47,-271.05 194.19,-277.55 198.74,-277.55" />
+</g>
+
+<g id="node4" class="node">
+<title>core</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M520.31,-175.78C520.31,-175.78 218.62,-175.78 218.62,-175.78 212.62,-175.78 206.63,-169.78 206.63,-163.78 206.63,-163.78 206.63,-127.24 206.63,-127.24 206.63,-121.24 212.63,-115.24 218.63,-115.24 218.63,-115.24 520.31,-115.24 520.31,-115.24 526.31,-115.24 532.31,-121.24 532.31,-127.24 532.31,-127.24 532.31,-163.78 532.31,-163.78 532.31,-169.78 526.31,-175.78 520.31,-175.78" />
+<text text-anchor="middle" x="369.47" y="-147.16" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">:orchestrator</text>
+<text text-anchor="middle" x="369.47" y="-128.41" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">父子切片 · 混合检索 · 上下文预算</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>parser-&gt;core</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M270.59,-207.49C270.59,-207.49 270.59,-185.44 270.59,-185.44" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="272.87,-185.44 270.59,-178.94 268.32,-185.44 272.87,-185.44" />
+</g>
+
+<g id="node3" class="node">
+<title>app</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M715.43,-268.32C715.43,-268.32 369.5,-268.32 369.5,-268.32 363.5,-268.32 357.5,-262.32 357.5,-256.32 357.5,-256.32 357.5,-219.78 357.5,-219.78 357.5,-213.78 363.5,-207.78 369.5,-207.78 369.5,-207.78 715.43,-207.78 715.43,-207.78 721.43,-207.78 727.43,-213.78 727.43,-219.78 727.43,-219.78 727.43,-256.32 727.43,-256.32 727.43,-262.32 721.43,-268.32 715.43,-268.32" />
+<text text-anchor="middle" x="542.47" y="-239.7" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">:app</text>
+<text text-anchor="middle" x="542.47" y="-220.95" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">Compose UI · ViewModel · 流式交互</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>app-&gt;core</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M444.9,-198.72C444.9,-198.72 444.9,-185.44 444.9,-185.44" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="442.63,-198.72 444.9,-205.22 447.18,-198.72 442.63,-198.72" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="447.18,-185.44 444.9,-178.94 442.63,-185.44 447.18,-185.44" />
+</g>
+
+<g id="node5" class="node">
+<title>db</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M354.93,-75.67C354.93,-79.85 275.39,-83.24 177.47,-83.24 79.54,-83.24 0,-79.85 0,-75.67 0,-75.67 0,-7.57 0,-7.57 0,-3.39 79.54,0 177.47,0 275.39,0 354.93,-3.39 354.93,-7.57 354.93,-7.57 354.93,-75.67 354.93,-75.67" />
+<path fill="none" stroke="#cdd3dd" stroke-width="1.2" d="M354.93,-75.67C354.93,-71.5 275.39,-68.11 177.47,-68.11 79.54,-68.11 0,-71.5 0,-75.67" />
+<text text-anchor="middle" x="177.47" y="-43.27" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">:database</text>
+<text text-anchor="middle" x="177.47" y="-24.52" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">SQLite FTS · 向量 BLOB · 聊天记录</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>core-&gt;db</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M280.78,-105.57C280.78,-105.57 280.78,-91.92 280.78,-91.92" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="278.5,-105.57 280.78,-112.07 283.05,-105.57 278.5,-105.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="283.05,-91.92 280.78,-85.42 278.5,-91.92 283.05,-91.92" />
+</g>
+
+<g id="node6" class="node">
+<title>model</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M732.56,-81.27C732.56,-81.27 390.38,-81.27 390.38,-81.27 384.38,-81.27 378.38,-75.27 378.38,-69.27 378.38,-69.27 378.38,-13.98 378.38,-13.98 378.38,-7.98 384.38,-1.98 390.38,-1.98 390.38,-1.98 732.56,-1.98 732.56,-1.98 738.56,-1.98 744.56,-7.98 744.56,-13.98 744.56,-13.98 744.56,-69.27 744.56,-69.27 744.56,-75.27 738.56,-81.27 732.56,-81.27" />
+<text text-anchor="middle" x="561.47" y="-52.65" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">:gemma4</text>
+<text text-anchor="middle" x="561.47" y="-33.9" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">Gemma 4 E4B / EmbeddingGemma 2</text>
+<text text-anchor="middle" x="561.47" y="-15.15" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">LiteRT-LM · GPU / CPU</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>core-&gt;model</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M455.34,-105.57C455.34,-105.57 455.34,-90.41 455.34,-90.41" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="453.07,-105.57 455.34,-112.07 457.62,-105.57 453.07,-105.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="457.62,-90.41 455.34,-83.91 453.07,-90.41 457.62,-90.41" />
+</g>
+</g>
+</svg>

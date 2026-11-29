@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="模型资源协调与生成会话";
+subgraph cluster_gpu {
+    label="GPU 资源协调"; fontsize=18; color="#CDD3DD"; style=rounded; margin=20;
+    fg [label="前台模型初始化\n优先请求", fillcolor="#FFF0F4", color="#BA0035", penwidth=2];
+    bg [label="后台 embedding\n按批次请求"];
+    gate [label="GPU 资源门控\n等待当前任务完成"];
+    execute [label="执行本次 GPU 任务\n完成后释放资源"];
+    fg -> gate; bg -> gate; gate -> execute;
+    {rank=same; fg; bg;}
+}
+subgraph cluster_session {
+    label="生成会话管理"; fontsize=18; color="#CDD3DD"; style=rounded; margin=20;
+    request [label="查询扩展 / 聊天 / 洞察", fillcolor="#E7EEFE"];
+    mutex [label="获取 sessionMutex\n创建 Conversation"];
+    run [label="流式生成\n停止时调用 cancelProcess"];
+    release [label="完成 / 异常 / 取消\n关闭会话并释放锁"];
+    request -> mutex; mutex -> run; run -> release;
+}
+
+}

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="765pt" height="502pt" viewBox="0.00 0.00 765.40 501.81" role="img" aria-label="GPU资源协调与生成会话">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 476.61)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-476.61 740.2,-476.61 740.2,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="127.62" y="-426.51" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">模型资源协调与生成会话</text>
+<g id="clust1" class="cluster">
+<title>cluster_gpu</title>
+<path fill="#f9f9ff" stroke="#cdd3dd" d="M20,-100.54C20,-100.54 391,-100.54 391,-100.54 397,-100.54 403,-106.54 403,-112.54 403,-112.54 403,-400.91 403,-400.91 403,-406.91 397,-412.91 391,-412.91 391,-412.91 20,-412.91 20,-412.91 14,-412.91 8,-406.91 8,-400.91 8,-400.91 8,-112.54 8,-112.54 8,-106.54 14,-100.54 20,-100.54" />
+<text text-anchor="middle" x="74.88" y="-391.81" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">GPU 资源协调</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_session</title>
+<path fill="#f9f9ff" stroke="#cdd3dd" d="M423,-8C423,-8 695,-8 695,-8 701,-8 707,-14 707,-20 707,-20 707,-391.54 707,-391.54 707,-397.54 701,-403.54 695,-403.54 695,-403.54 423,-403.54 423,-403.54 417,-403.54 411,-397.54 411,-391.54 411,-391.54 411,-20 411,-20 411,-14 417,-8 423,-8" />
+<text text-anchor="middle" x="473" y="-382.44" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">生成会话管理</text>
+</g>
+
+<g id="node1" class="node">
+<title>fg</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M173.84,-366.16C173.84,-366.16 40.16,-366.16 40.16,-366.16 34.16,-366.16 28.16,-360.16 28.16,-354.16 28.16,-354.16 28.16,-317.62 28.16,-317.62 28.16,-311.62 34.16,-305.62 40.16,-305.62 40.16,-305.62 173.84,-305.62 173.84,-305.62 179.84,-305.62 185.84,-311.62 185.84,-317.62 185.84,-317.62 185.84,-354.16 185.84,-354.16 185.84,-360.16 179.84,-366.16 173.84,-366.16" />
+<text text-anchor="middle" x="107" y="-337.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">前台模型初始化</text>
+<text text-anchor="middle" x="107" y="-318.79" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">优先请求</text>
+</g>
+
+<g id="node3" class="node">
+<title>gate</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M280.84,-273.62C280.84,-273.62 129.16,-273.62 129.16,-273.62 123.16,-273.62 117.16,-267.62 117.16,-261.62 117.16,-261.62 117.16,-225.08 117.16,-225.08 117.16,-219.08 123.16,-213.08 129.16,-213.08 129.16,-213.08 280.84,-213.08 280.84,-213.08 286.84,-213.08 292.84,-219.08 292.84,-225.08 292.84,-225.08 292.84,-261.62 292.84,-261.62 292.84,-267.62 286.84,-273.62 280.84,-273.62" />
+<text text-anchor="middle" x="205" y="-245" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">GPU 资源门控</text>
+<text text-anchor="middle" x="205" y="-226.25" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">等待当前任务完成</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>fg-&gt;gate</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M151.5,-304.82C151.5,-304.82 151.5,-282.64 151.5,-282.64" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="153.78,-282.64 151.5,-276.14 149.23,-282.64 153.78,-282.64" />
+</g>
+
+<g id="node2" class="node">
+<title>bg</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M371.09,-366.16C371.09,-366.16 220.91,-366.16 220.91,-366.16 214.91,-366.16 208.91,-360.16 208.91,-354.16 208.91,-354.16 208.91,-317.62 208.91,-317.62 208.91,-311.62 214.91,-305.62 220.91,-305.62 220.91,-305.62 371.09,-305.62 371.09,-305.62 377.09,-305.62 383.09,-311.62 383.09,-317.62 383.09,-317.62 383.09,-354.16 383.09,-354.16 383.09,-360.16 377.09,-366.16 371.09,-366.16" />
+<text text-anchor="middle" x="296" y="-337.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">后台 embedding</text>
+<text text-anchor="middle" x="296" y="-318.79" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">按批次请求</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>bg-&gt;gate</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M250.88,-305.33C250.88,-305.33 250.88,-282.65 250.88,-282.65" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="253.15,-282.65 250.88,-276.15 248.6,-282.65 253.15,-282.65" />
+</g>
+
+<g id="node4" class="node">
+<title>execute</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M288.72,-181.08C288.72,-181.08 121.28,-181.08 121.28,-181.08 115.28,-181.08 109.28,-175.08 109.28,-169.08 109.28,-169.08 109.28,-132.54 109.28,-132.54 109.28,-126.54 115.28,-120.54 121.28,-120.54 121.28,-120.54 288.72,-120.54 288.72,-120.54 294.72,-120.54 300.72,-126.54 300.72,-132.54 300.72,-132.54 300.72,-169.08 300.72,-169.08 300.72,-175.08 294.72,-181.08 288.72,-181.08" />
+<text text-anchor="middle" x="205" y="-152.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">执行本次 GPU 任务</text>
+<text text-anchor="middle" x="205" y="-133.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">完成后释放资源</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>gate-&gt;execute</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M205,-212.79C205,-212.79 205,-190.11 205,-190.11" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="207.28,-190.11 205,-183.61 202.73,-190.11 207.28,-190.11" />
+</g>
+
+<g id="node5" class="node">
+<title>request</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M655.09,-356.79C655.09,-356.79 462.91,-356.79 462.91,-356.79 456.91,-356.79 450.91,-350.79 450.91,-344.79 450.91,-344.79 450.91,-327 450.91,-327 450.91,-321 456.91,-315 462.91,-315 462.91,-315 655.09,-315 655.09,-315 661.09,-315 667.09,-321 667.09,-327 667.09,-327 667.09,-344.79 667.09,-344.79 667.09,-350.79 661.09,-356.79 655.09,-356.79" />
+<text text-anchor="middle" x="559" y="-328.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">查询扩展 / 聊天 / 洞察</text>
+</g>
+
+<g id="node6" class="node">
+<title>mutex</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M644.97,-273.62C644.97,-273.62 473.03,-273.62 473.03,-273.62 467.03,-273.62 461.03,-267.62 461.03,-261.62 461.03,-261.62 461.03,-225.08 461.03,-225.08 461.03,-219.08 467.03,-213.08 473.03,-213.08 473.03,-213.08 644.97,-213.08 644.97,-213.08 650.97,-213.08 656.97,-219.08 656.97,-225.08 656.97,-225.08 656.97,-261.62 656.97,-261.62 656.97,-267.62 650.97,-273.62 644.97,-273.62" />
+<text text-anchor="middle" x="559" y="-245" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">获取 sessionMutex</text>
+<text text-anchor="middle" x="559" y="-226.25" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">创建 Conversation</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>request-&gt;mutex</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M559,-314.89C559,-314.89 559,-282.87 559,-282.87" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="561.28,-282.87 559,-276.37 556.73,-282.87 561.28,-282.87" />
+</g>
+
+<g id="node7" class="node">
+<title>run</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M675.34,-181.08C675.34,-181.08 442.66,-181.08 442.66,-181.08 436.66,-181.08 430.66,-175.08 430.66,-169.08 430.66,-169.08 430.66,-132.54 430.66,-132.54 430.66,-126.54 436.66,-120.54 442.66,-120.54 442.66,-120.54 675.34,-120.54 675.34,-120.54 681.34,-120.54 687.34,-126.54 687.34,-132.54 687.34,-132.54 687.34,-169.08 687.34,-169.08 687.34,-175.08 681.34,-181.08 675.34,-181.08" />
+<text text-anchor="middle" x="559" y="-152.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">流式生成</text>
+<text text-anchor="middle" x="559" y="-133.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">停止时调用 cancelProcess</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>mutex-&gt;run</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M559,-212.79C559,-212.79 559,-190.11 559,-190.11" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="561.28,-190.11 559,-183.61 556.73,-190.11 561.28,-190.11" />
+</g>
+
+<g id="node8" class="node">
+<title>release</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M637.09,-88.54C637.09,-88.54 480.91,-88.54 480.91,-88.54 474.91,-88.54 468.91,-82.54 468.91,-76.54 468.91,-76.54 468.91,-40 468.91,-40 468.91,-34 474.91,-28 480.91,-28 480.91,-28 637.09,-28 637.09,-28 643.09,-28 649.09,-34 649.09,-40 649.09,-40 649.09,-76.54 649.09,-76.54 649.09,-82.54 643.09,-88.54 637.09,-88.54" />
+<text text-anchor="middle" x="559" y="-59.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">完成 / 异常 / 取消</text>
+<text text-anchor="middle" x="559" y="-41.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">关闭会话并释放锁</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>run-&gt;release</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M559,-120.25C559,-120.25 559,-97.57 559,-97.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="561.28,-97.57 559,-91.07 556.73,-97.57 561.28,-97.57" />
+</g>
+</g>
+</svg>

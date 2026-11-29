@@ -25,7 +25,7 @@
   
   <title>Overview of all pages with the tag #Android - Lawrence&#39;s Blog</title>
 
-  <meta name="description" content="Overview of all pages with the tag #Android, such as: 深入理解Android Runtime">
+  <meta name="description" content="Overview of all pages with the tag #Android, such as: Vami实现详解|Android端侧RAG的设计与实现">
 
 
 
@@ -89,63 +89,63 @@
         "itemListElement": [
           {
             "@type": "ListItem",
-            "name": "深入理解Android Runtime",
+            "name": "Vami实现详解|Android端侧RAG的设计与实现",
             "position": 1,
+            "url": "https://shenguojun.github.io/post/vami-ondevice-rag/"
+          },
+          {
+            "@type": "ListItem",
+            "name": "深入理解Android Runtime",
+            "position": 2,
             "url": "https://shenguojun.github.io/post/android_runtime/"
           },
           {
             "@type": "ListItem",
             "name": "TargetsdkVersion 升级31（Android12）适配",
-            "position": 2,
+            "position": 3,
             "url": "https://shenguojun.github.io/post/targetsdk31/"
           },
           {
             "@type": "ListItem",
             "name": "Kotlin升级1.5版本synthetic引发的血案分析",
-            "position": 3,
+            "position": 4,
             "url": "https://shenguojun.github.io/post/kotlin_synthetic/"
           },
           {
             "@type": "ListItem",
             "name": "Android深色模式适配原理分析",
-            "position": 4,
+            "position": 5,
             "url": "https://shenguojun.github.io/post/android-dark-mode/"
           },
           {
             "@type": "ListItem",
             "name": "Android性能分析\u0026启动优化",
-            "position": 5,
+            "position": 6,
             "url": "https://shenguojun.github.io/post/android-profile/"
           },
           {
             "@type": "ListItem",
             "name": "单元测试之JUnit4",
-            "position": 6,
+            "position": 7,
             "url": "https://shenguojun.github.io/post/unittest/"
           },
           {
             "@type": "ListItem",
             "name": "Databinding subModule library 爬坑",
-            "position": 7,
+            "position": 8,
             "url": "https://shenguojun.github.io/post/databinding-submodule/"
           },
           {
             "@type": "ListItem",
             "name": "Dagger2注解大全",
-            "position": 8,
+            "position": 9,
             "url": "https://shenguojun.github.io/post/dagger2-annotation/"
           },
           {
             "@type": "ListItem",
             "name": "Android create pinned shortcut创建桌面快捷方式",
-            "position": 9,
-            "url": "https://shenguojun.github.io/post/android-pinned-shortcut/"
-          },
-          {
-            "@type": "ListItem",
-            "name": "targetSdkVersion升级到28一些修改的地方",
             "position": 10,
-            "url": "https://shenguojun.github.io/post/android-vesrion-adaptive/"
+            "url": "https://shenguojun.github.io/post/android-pinned-shortcut/"
           }
         ],
         "numberOfItems": 10
@@ -327,6 +327,93 @@
           
           
             <article class="post-preview">
+    <a href="/post/vami-ondevice-rag/">
+        <h2 class="post-title">Vami实现详解|Android端侧RAG的设计与实现</h2>
+        
+    </a>
+
+    <p class="post-meta">
+        <span class="post-meta">
+  
+  
+  
+  
+     
+  
+  
+  
+    <i class="fas fa-calendar"></i>&nbsp;Posted on November 29, 2026
+    
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+    <i class="fas fa-clock"></i>&nbsp;9&nbsp;min
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+    <i class="fas fa-book"></i>&nbsp;4202&nbsp;words
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+  
+  
+</span>
+
+    </p>
+    <div class="post-entry-container">
+        
+        
+        
+        <div class="post-entry">
+            
+            
+            
+            
+            
+            
+            <p>好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。</p>
+<p>市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。</p>
+<p>下面先来看一下应用的使用效果。</p>
+<p><img src="/image/vami-ondevice-rag/vami-demo.gif" alt="Vami本地文档导入与问答演示" loading="lazy">
+</p>
+<center>文档导入与问答演示，经过剪辑并以约4倍速播放</center>
+<p>Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。</p>
+            <a href="/post/vami-ondevice-rag/" class="post-read-more">[Read More]</a>
+            
+        </div>
+    </div>
+
+    
+    <div class="blog-tags">
+        
+        
+        <span class="blog-tags-label">Tags: </span>
+        
+        <a href="/tags/android/">Android</a>&nbsp;
+        
+        <a href="/tags/rag/">RAG</a>&nbsp;
+        
+        <a href="/tags/%E7%AB%AF%E4%BE%A7ai/">端侧AI</a>&nbsp;
+        
+        <a href="/tags/litert-lm/">LiteRT-LM</a>&nbsp;
+        
+        
+    </div>
+    
+
+</article>
+
+          
+            <article class="post-preview">
     <a href="/post/android_runtime/">
         <h2 class="post-title">深入理解Android Runtime</h2>
         
@@ -394,7 +481,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -470,7 +557,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -549,7 +636,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -627,7 +714,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -702,7 +789,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -778,7 +865,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -854,7 +941,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -931,7 +1018,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>
@@ -1007,83 +1094,7 @@
         
         <span class="blog-tags-label">Tags: </span>
         
-        <a href="/tags/android/">android</a>&nbsp;
-        
-        
-    </div>
-    
-
-</article>
-
-          
-            <article class="post-preview">
-    <a href="/post/android-vesrion-adaptive/">
-        <h2 class="post-title">targetSdkVersion升级到28一些修改的地方</h2>
-        
-    </a>
-
-    <p class="post-meta">
-        <span class="post-meta">
-  
-  
-  
-  
-     
-  
-  
-  
-    <i class="fas fa-calendar"></i>&nbsp;Posted on November 16, 2018
-    
-    
-  
-  
-    
-      &nbsp;|&nbsp;
-    
-    <i class="fas fa-clock"></i>&nbsp;15&nbsp;min
-    
-  
-  
-    
-      &nbsp;|&nbsp;
-    
-    <i class="fas fa-book"></i>&nbsp;7394&nbsp;words
-    
-  
-  
-    
-      &nbsp;|&nbsp;
-    <i class="fas fa-user"></i>&nbsp;申国骏
-  
-  
-</span>
-
-    </p>
-    <div class="post-entry-container">
-        
-        
-        
-        <div class="post-entry">
-            
-            
-            
-            
-            
-            
-            <h1 id="前言">前言</h1>
-<p>Android官方的迁移适配文档有点混乱，这篇文章旨在给开发者在适配中对代码做快速检查。适配变化将分为运行版本影响和Target版本影响，并提供可能影响的功能以便测试参考。转载请注明来源<a href="https://www.jianshu.com/u/b692bbf77991">「Bug总柴」</a></p>
-            <a href="/post/android-vesrion-adaptive/" class="post-read-more">[Read More]</a>
-            
-        </div>
-    </div>
-
-    
-    <div class="blog-tags">
-        
-        
-        <span class="blog-tags-label">Tags: </span>
-        
-        <a href="/tags/android/">android</a>&nbsp;
+        <a href="/tags/android/">Android</a>&nbsp;
         
         
     </div>

@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="617pt" height="545pt" viewBox="0.00 0.00 616.58 544.60" role="img" aria-label="GPU IR实验与失败回退">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 519.4)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-519.4 591.38,-519.4 591.38,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="141.12" y="-469.3" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">GPU 初始化 · 实验与回退</text>
+
+<g id="node1" class="node">
+<title>restore</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M353.93,-463.7C353.93,-463.7 101,-463.7 101,-463.7 95,-463.7 89,-457.7 89,-451.7 89,-451.7 89,-415.16 89,-415.16 89,-409.16 95,-403.16 101,-403.16 101,-403.16 353.93,-403.16 353.93,-403.16 359.93,-403.16 365.93,-409.16 365.93,-415.16 365.93,-415.16 365.93,-451.7 365.93,-451.7 365.93,-457.7 359.93,-463.7 353.93,-463.7" />
+<text text-anchor="middle" x="227.47" y="-435.08" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">读取上次 IR 进行中标记</text>
+<text text-anchor="middle" x="227.47" y="-416.33" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">上次中断则禁用 IR 并清除标记</text>
+</g>
+
+<g id="node2" class="node">
+<title>choice</title>
+<polygon fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" points="227.47,-371.16 102.19,-322.14 227.46,-273.12 352.75,-322.14 227.47,-371.16" />
+<text text-anchor="middle" x="227.47" y="-323.79" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">IR 已开启</text>
+<text text-anchor="middle" x="227.47" y="-305.04" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">且未被禁用？</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>restore-&gt;choice</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M227.47,-402.72C227.47,-402.72 227.47,-380.32 227.47,-380.32" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="229.74,-380.32 227.47,-373.82 225.19,-380.33 229.74,-380.32" />
+</g>
+
+<g id="node3" class="node">
+<title>ir</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M204.93,-241.12C204.93,-241.12 12,-241.12 12,-241.12 6,-241.12 0,-235.12 0,-229.12 0,-229.12 0,-192.58 0,-192.58 0,-186.58 6,-180.58 12,-180.58 12,-180.58 204.93,-180.58 204.93,-180.58 210.93,-180.58 216.93,-186.58 216.93,-192.58 216.93,-192.58 216.93,-229.12 216.93,-229.12 216.93,-235.12 210.93,-241.12 204.93,-241.12" />
+<text text-anchor="middle" x="108.47" y="-212.5" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">先持久化进行中标记</text>
+<text text-anchor="middle" x="108.47" y="-193.75" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">再用独立缓存初始化 IR</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>choice-&gt;ir</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M159.56,-299.35C159.56,-299.35 159.56,-250.82 159.56,-250.82" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="161.83,-250.82 159.56,-244.32 157.28,-250.82 161.83,-250.82" />
+<text text-anchor="middle" x="166.68" y="-261.78" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="14.00">是</text>
+</g>
+
+<g id="node4" class="node">
+<title>standard</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M441.06,-241.12C441.06,-241.12 251.88,-241.12 251.88,-241.12 245.88,-241.12 239.88,-235.12 239.88,-229.12 239.88,-229.12 239.88,-192.58 239.88,-192.58 239.88,-186.58 245.88,-180.58 251.88,-180.58 251.88,-180.58 441.06,-180.58 441.06,-180.58 447.06,-180.58 453.06,-186.58 453.06,-192.58 453.06,-192.58 453.06,-229.12 453.06,-229.12 453.06,-235.12 447.06,-241.12 441.06,-241.12" />
+<text text-anchor="middle" x="346.47" y="-212.5" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">标准 GPU 初始化</text>
+<text text-anchor="middle" x="346.47" y="-193.75" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">复用标准 shader 缓存</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>choice-&gt;standard</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M296.31,-299.62C296.31,-299.62 296.31,-250.12 296.31,-250.12" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="298.59,-250.12 296.31,-243.62 294.04,-250.12 298.59,-250.12" />
+<text text-anchor="middle" x="289.19" y="-261.57" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="14.00">否</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>ir-&gt;standard</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M217.71,-221C217.71,-221 230.61,-221 230.61,-221" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="230.61,-223.28 237.11,-221 230.61,-218.73 230.61,-223.28" />
+</g>
+
+<g id="node5" class="node">
+<title>ready</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M201.93,-148.58C201.93,-148.58 15,-148.58 15,-148.58 9,-148.58 3,-142.58 3,-136.58 3,-136.58 3,-100.04 3,-100.04 3,-94.04 9,-88.04 15,-88.04 15,-88.04 201.93,-88.04 201.93,-88.04 207.93,-88.04 213.93,-94.04 213.93,-100.04 213.93,-100.04 213.93,-136.58 213.93,-136.58 213.93,-142.58 207.93,-148.58 201.93,-148.58" />
+<text text-anchor="middle" x="108.47" y="-119.96" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">初始化成功</text>
+<text text-anchor="middle" x="108.47" y="-101.21" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">IR正常结束时清除标记</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>ir-&gt;ready</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M108.47,-179.78C108.47,-179.78 108.47,-157.6 108.47,-157.6" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="110.74,-157.6 108.47,-151.1 106.19,-157.6 110.74,-157.6" />
+<text text-anchor="middle" x="94.22" y="-155.39" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="14.00">成功</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>standard-&gt;ready</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M239.64,-201C231.78,-201 226.84,-201 226.84,-201 226.84,-201 226.84,-118 226.84,-118 226.84,-118 222.94,-118 222.94,-118" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="222.94,-115.73 216.44,-118 222.94,-120.28 222.94,-115.73" />
+<text text-anchor="middle" x="226.84" y="-150.65" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="14.00">成功</text>
+</g>
+
+<g id="node6" class="node">
+<title>fallback</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M554.18,-148.58C554.18,-148.58 248.75,-148.58 248.75,-148.58 242.75,-148.58 236.75,-142.58 236.75,-136.58 236.75,-136.58 236.75,-100.04 236.75,-100.04 236.75,-94.04 242.75,-88.04 248.75,-88.04 248.75,-88.04 554.18,-88.04 554.18,-88.04 560.18,-88.04 566.18,-94.04 566.18,-100.04 566.18,-100.04 566.18,-136.58 566.18,-136.58 566.18,-142.58 560.18,-148.58 554.18,-148.58" />
+<text text-anchor="middle" x="401.47" y="-119.96" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">标准 GPU 也失败</text>
+<text text-anchor="middle" x="401.47" y="-101.21" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">自动模式回退 CPU / 显式 GPU 报错</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>standard-&gt;fallback</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M346.47,-180.29C346.47,-180.29 346.47,-157.61 346.47,-157.61" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="348.74,-157.61 346.47,-151.11 344.19,-157.61 348.74,-157.61" />
+<text text-anchor="middle" x="332.22" y="-155.65" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="14.00">失败</text>
+</g>
+
+<g id="node7" class="node">
+<title>note</title>
+<polygon fill="#f0f2f7" stroke="#cdd3dd" stroke-width="1.2" points="529.43,-56.04 267.5,-56.04 267.5,0 535.43,0 535.43,-50.04 529.43,-56.04" />
+<polyline fill="none" stroke="#cdd3dd" stroke-width="1.2" points="529.43,-56.04 529.43,-50.04" />
+<polyline fill="none" stroke="#cdd3dd" stroke-width="1.2" points="535.43,-50.04 529.43,-50.04" />
+<text text-anchor="middle" x="401.47" y="-29.32" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="16.00" fill="#151c27">IR 默认关闭</text>
+<text text-anchor="middle" x="401.47" y="-12.82" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="16.00" fill="#151c27">原生崩溃由下次启动避开实验路径</text>
+</g>
+
+</g>
+</svg>

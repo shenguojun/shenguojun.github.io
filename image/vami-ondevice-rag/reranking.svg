@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="382pt" height="604pt" viewBox="0.00 0.00 382.08 604.14" role="img" aria-label="候选重排与去重">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 578.94)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-578.94 356.88,-578.94 356.88,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="150.5" y="-528.84" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">RRF 之后 · 候选筛选与重排</text>
+
+<g id="node1" class="node">
+<title>fused</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M274.31,-523.24C274.31,-523.24 57.38,-523.24 57.38,-523.24 51.38,-523.24 45.38,-517.24 45.38,-511.24 45.38,-511.24 45.38,-474.7 45.38,-474.7 45.38,-468.7 51.38,-462.7 57.38,-462.7 57.38,-462.7 274.31,-462.7 274.31,-462.7 280.31,-462.7 286.31,-468.7 286.31,-474.7 286.31,-474.7 286.31,-511.24 286.31,-511.24 286.31,-517.24 280.31,-523.24 274.31,-523.24" />
+<text text-anchor="middle" x="165.84" y="-494.62" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">多路召回结果</text>
+<text text-anchor="middle" x="165.84" y="-475.87" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">按 childId 进行 RRF 合并</text>
+</g>
+
+<g id="node2" class="node">
+<title>score</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M298.68,-430.7C298.68,-430.7 33,-430.7 33,-430.7 27,-430.7 21,-424.7 21,-418.7 21,-418.7 21,-382.16 21,-382.16 21,-376.16 27,-370.16 33,-370.16 33,-370.16 298.68,-370.16 298.68,-370.16 304.68,-370.16 310.68,-376.16 310.68,-382.16 310.68,-382.16 310.68,-418.7 310.68,-418.7 310.68,-424.7 304.68,-430.7 298.68,-430.7" />
+<text text-anchor="middle" x="165.84" y="-402.08" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">计算规则分数</text>
+<text text-anchor="middle" x="165.84" y="-383.33" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">加权关键词命中 + 完整问题奖励</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>fused-&gt;score</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M165.84,-462.41C165.84,-462.41 165.84,-439.73 165.84,-439.73" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="168.12,-439.73 165.84,-433.23 163.57,-439.73 168.12,-439.73" />
+</g>
+
+<g id="node3" class="node">
+<title>filter</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M319.68,-338.16C319.68,-338.16 12,-338.16 12,-338.16 6,-338.16 0,-332.16 0,-326.16 0,-326.16 0,-289.62 0,-289.62 0,-283.62 6,-277.62 12,-277.62 12,-277.62 319.68,-277.62 319.68,-277.62 325.68,-277.62 331.68,-283.62 331.68,-289.62 331.68,-289.62 331.68,-326.16 331.68,-326.16 331.68,-332.16 325.68,-338.16 319.68,-338.16" />
+<text text-anchor="middle" x="165.84" y="-309.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">过滤弱候选与弱文档组</text>
+<text text-anchor="middle" x="165.84" y="-290.79" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">关键词分数大于 0 / 文档组阈值 25%</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>score-&gt;filter</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M165.84,-369.87C165.84,-369.87 165.84,-347.19 165.84,-347.19" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="168.12,-347.19 165.84,-340.69 163.57,-347.19 168.12,-347.19" />
+</g>
+
+<g id="node4" class="node">
+<title>parent</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M240.18,-245.62C240.18,-245.62 91.5,-245.62 91.5,-245.62 85.5,-245.62 79.5,-239.62 79.5,-233.62 79.5,-233.62 79.5,-197.08 79.5,-197.08 79.5,-191.08 85.5,-185.08 91.5,-185.08 91.5,-185.08 240.18,-185.08 240.18,-185.08 246.18,-185.08 252.18,-191.08 252.18,-197.08 252.18,-197.08 252.18,-233.62 252.18,-233.62 252.18,-239.62 246.18,-245.62 240.18,-245.62" />
+<text text-anchor="middle" x="165.84" y="-217" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">文档内部排序</text>
+<text text-anchor="middle" x="165.84" y="-198.25" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">按 parentId 去重</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>filter-&gt;parent</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M165.84,-277.33C165.84,-277.33 165.84,-255.28 165.84,-255.28" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="168.12,-255.28 165.84,-248.78 163.57,-255.28 168.12,-255.28" />
+</g>
+
+<g id="node5" class="node">
+<title>round</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M306.18,-153.08C306.18,-153.08 25.5,-153.08 25.5,-153.08 19.5,-153.08 13.5,-147.08 13.5,-141.08 13.5,-141.08 13.5,-104.54 13.5,-104.54 13.5,-98.54 19.5,-92.54 25.5,-92.54 25.5,-92.54 306.18,-92.54 306.18,-92.54 312.18,-92.54 318.18,-98.54 318.18,-104.54 318.18,-104.54 318.18,-141.08 318.18,-141.08 318.18,-147.08 312.18,-153.08 306.18,-153.08" />
+<text text-anchor="middle" x="165.84" y="-124.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">跨文档轮询</text>
+<text text-anchor="middle" x="165.84" y="-105.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">Jaccard 大于 0.65 的片段不加入</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>parent-&gt;round</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M165.84,-184.28C165.84,-184.28 165.84,-162.1 165.84,-162.1" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="168.12,-162.1 165.84,-155.6 163.57,-162.1 168.12,-162.1" />
+</g>
+
+<g id="node6" class="node">
+<title>selected</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M250.68,-60.54C250.68,-60.54 81,-60.54 81,-60.54 75,-60.54 69,-54.54 69,-48.54 69,-48.54 69,-12 69,-12 69,-6 75,0 81,0 81,0 250.68,0 250.68,0 256.68,0 262.68,-6 262.68,-12 262.68,-12 262.68,-48.54 262.68,-48.54 262.68,-54.54 256.68,-60.54 250.68,-60.54" />
+<text text-anchor="middle" x="165.84" y="-31.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">最多 20 个候选</text>
+<text text-anchor="middle" x="165.84" y="-13.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">进入上下文预算控制</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>round-&gt;selected</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M165.84,-92.25C165.84,-92.25 165.84,-69.57 165.84,-69.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="168.12,-69.57 165.84,-63.07 163.57,-69.57 168.12,-69.57" />
+</g>
+</g>
+</svg>

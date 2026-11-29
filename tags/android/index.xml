@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 08 Aug 2022 11:07:45 +0800</lastBuildDate>
+			<lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://shenguojun.github.io/tags/android/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Vami实现详解|Android端侧RAG的设计与实现</title>
+				<link>https://shenguojun.github.io/post/vami-ondevice-rag/</link>
+				<pubDate>Sun, 29 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://shenguojun.github.io/post/vami-ondevice-rag/</guid>
+				<description>&lt;p&gt;好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。&lt;/p&gt;&#xA;&lt;p&gt;市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。&lt;/p&gt;&#xA;&lt;p&gt;下面先来看一下应用的使用效果。&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://shenguojun.github.io/image/vami-ondevice-rag/vami-demo.gif&#34; alt=&#34;Vami本地文档导入与问答演示&#34; loading=&#34;lazy&#34;&gt;&#xA;&lt;/p&gt;&#xA;&lt;center&gt;文档导入与问答演示，经过剪辑并以约4倍速播放&lt;/center&gt;&#xA;&lt;p&gt;Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>深入理解Android Runtime</title>
 				<link>https://shenguojun.github.io/post/android_runtime/</link>

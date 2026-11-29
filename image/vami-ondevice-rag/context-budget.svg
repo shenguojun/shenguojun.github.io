@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="812pt" height="534pt" viewBox="0.00 0.00 812.21 534.30" role="img" aria-label="上下文预算与历史压缩">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 509.1)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-509.1 787.01,-509.1 787.01,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="197.75" y="-459" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">4096 token · 应用配置的上下文窗口</text>
+
+<g id="node1" class="node">
+<title>history</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M261.18,-445.84C261.18,-450.01 224.33,-453.4 178.97,-453.4 133.6,-453.4 96.75,-450.01 96.75,-445.84 96.75,-445.84 96.75,-377.73 96.75,-377.73 96.75,-373.55 133.6,-370.16 178.97,-370.16 224.33,-370.16 261.18,-373.55 261.18,-377.73 261.18,-377.73 261.18,-445.84 261.18,-445.84" />
+<path fill="none" stroke="#cdd3dd" stroke-width="1.2" d="M261.18,-445.84C261.18,-441.66 224.33,-438.27 178.97,-438.27 133.6,-438.27 96.75,-441.66 96.75,-445.84" />
+<text text-anchor="middle" x="178.97" y="-413.43" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">完整聊天记录</text>
+<text text-anchor="middle" x="178.97" y="-394.68" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">UI 与数据库保留</text>
+</g>
+
+<g id="node2" class="node">
+<title>compact</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M345.93,-338.16C345.93,-338.16 12,-338.16 12,-338.16 6,-338.16 0,-332.16 0,-326.16 0,-326.16 0,-289.62 0,-289.62 0,-283.62 6,-277.62 12,-277.62 12,-277.62 345.93,-277.62 345.93,-277.62 351.93,-277.62 357.93,-283.62 357.93,-289.62 357.93,-289.62 357.93,-326.16 357.93,-326.16 357.93,-332.16 351.93,-338.16 345.93,-338.16" />
+<text text-anchor="middle" x="178.97" y="-309.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">构造本次历史副本</text>
+<text text-anchor="middle" x="178.97" y="-290.79" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">保留首轮与近期轮次 / 逐步淘汰中间轮次</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>history-&gt;compact</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M178.97,-369.82C178.97,-369.82 178.97,-347.27 178.97,-347.27" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="181.24,-347.27 178.97,-340.77 176.69,-347.27 181.24,-347.27" />
+</g>
+
+<g id="node5" class="node">
+<title>builder</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M637.81,-245.62C637.81,-245.62 342.12,-245.62 342.12,-245.62 336.12,-245.62 330.12,-239.62 330.12,-233.62 330.12,-233.62 330.12,-197.08 330.12,-197.08 330.12,-191.08 336.12,-185.08 342.12,-185.08 342.12,-185.08 637.81,-185.08 637.81,-185.08 643.81,-185.08 649.81,-191.08 649.81,-197.08 649.81,-197.08 649.81,-233.62 649.81,-233.62 649.81,-239.62 643.81,-245.62 637.81,-245.62" />
+<text text-anchor="middle" x="489.97" y="-217" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">历史 + 问题 + 资料的估算预算</text>
+<text text-anchor="middle" x="489.97" y="-198.25" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">优先加入检索结果；超预算停止追加</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>compact-&gt;builder</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M344.03,-277.33C344.03,-277.33 344.03,-255.28 344.03,-255.28" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="346.3,-255.28 344.03,-248.78 341.75,-255.28 346.3,-255.28" />
+</g>
+
+<g id="node3" class="node">
+<title>retrieved</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M586.81,-328.79C586.81,-328.79 393.12,-328.79 393.12,-328.79 387.12,-328.79 381.12,-322.79 381.12,-316.79 381.12,-316.79 381.12,-299 381.12,-299 381.12,-293 387.12,-287 393.12,-287 393.12,-287 586.81,-287 586.81,-287 592.81,-287 598.81,-293 598.81,-299 598.81,-299 598.81,-316.79 598.81,-316.79 598.81,-322.79 592.81,-328.79 586.81,-328.79" />
+<text text-anchor="middle" x="489.97" y="-300.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">相关父切片 + 兜底资料</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>retrieved-&gt;builder</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M489.97,-286.89C489.97,-286.89 489.97,-255.22 489.97,-255.22" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="492.24,-255.22 489.97,-248.72 487.69,-255.22 492.24,-255.22" />
+</g>
+
+<g id="node4" class="node">
+<title>query</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M749.81,-328.79C749.81,-328.79 634.12,-328.79 634.12,-328.79 628.12,-328.79 622.12,-322.79 622.12,-316.79 622.12,-316.79 622.12,-299 622.12,-299 622.12,-293 628.12,-287 634.12,-287 634.12,-287 749.81,-287 749.81,-287 755.81,-287 761.81,-293 761.81,-299 761.81,-299 761.81,-316.79 761.81,-316.79 761.81,-322.79 755.81,-328.79 749.81,-328.79" />
+<text text-anchor="middle" x="691.97" y="-300.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">当前用户问题</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>query-&gt;builder</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M635.97,-286.89C635.97,-286.89 635.97,-255.22 635.97,-255.22" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="638.24,-255.22 635.97,-248.72 633.69,-255.22 638.24,-255.22" />
+</g>
+
+<g id="node6" class="node">
+<title>prompt</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M587.93,-153.08C587.93,-153.08 392,-153.08 392,-153.08 386,-153.08 380,-147.08 380,-141.08 380,-141.08 380,-104.54 380,-104.54 380,-98.54 386,-92.54 392,-92.54 392,-92.54 587.93,-92.54 587.93,-92.54 593.93,-92.54 599.93,-98.54 599.93,-104.54 599.93,-104.54 599.93,-141.08 599.93,-141.08 599.93,-147.08 593.93,-153.08 587.93,-153.08" />
+<text text-anchor="middle" x="489.97" y="-124.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">本次 Prompt</text>
+<text text-anchor="middle" x="489.97" y="-105.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">另留 1500 token 余量</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>builder-&gt;prompt</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M489.97,-184.28C489.97,-184.28 489.97,-162.1 489.97,-162.1" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="492.24,-162.1 489.97,-155.6 487.69,-162.1 492.24,-162.1" />
+</g>
+
+<g id="node7" class="node">
+<title>engine</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M601.81,-60.54C601.81,-60.54 378.12,-60.54 378.12,-60.54 372.12,-60.54 366.12,-54.54 366.12,-48.54 366.12,-48.54 366.12,-12 366.12,-12 366.12,-6 372.12,0 378.12,0 378.12,0 601.81,0 601.81,0 607.81,0 613.81,-6 613.81,-12 613.81,-12 613.81,-48.54 613.81,-48.54 613.81,-54.54 607.81,-60.54 601.81,-60.54" />
+<text text-anchor="middle" x="489.97" y="-31.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">LiteRT-LM 生成引擎</text>
+<text text-anchor="middle" x="489.97" y="-13.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">maxNumTokens = 4096</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>prompt-&gt;engine</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M489.97,-92.25C489.97,-92.25 489.97,-69.57 489.97,-69.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="492.24,-69.57 489.97,-63.07 487.69,-69.57 492.24,-69.57" />
+</g>
+</g>
+</svg>

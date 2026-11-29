@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="GPU 初始化 · 实验与回退";
+restore [label="读取上次 IR 进行中标记\n上次中断则禁用 IR 并清除标记"];
+choice [label="IR 已开启\n且未被禁用？", shape=diamond, style=filled, fillcolor="#E7EEFE", margin="0.12,0.08"];
+ir [label="先持久化进行中标记\n再用独立缓存初始化 IR", color="#BA0035", fillcolor="#FFF0F4", penwidth=2];
+standard [label="标准 GPU 初始化\n复用标准 shader 缓存"];
+ready [label="初始化成功\nIR正常结束时清除标记", fillcolor="#E7EEFE"];
+fallback [label="标准 GPU 也失败\n自动模式回退 CPU / 显式 GPU 报错"];
+note [label="IR 默认关闭\n原生崩溃由下次启动避开实验路径", shape=note, fillcolor="#F0F2F7", fontsize=16];
+restore -> choice;
+choice -> ir [xlabel="是"];
+choice -> standard [xlabel="否"];
+ir -> ready [xlabel="成功"];
+ir -> standard;
+standard -> ready [xlabel="成功"];
+standard -> fallback [xlabel="失败"];
+fallback -> note [style=invis];
+{rank=same; ir; standard;}
+
+}

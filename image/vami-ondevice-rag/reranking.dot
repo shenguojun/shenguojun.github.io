@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="RRF 之后 · 候选筛选与重排";
+fused [label="多路召回结果\n按 childId 进行 RRF 合并", fillcolor="#E7EEFE"];
+score [label="计算规则分数\n加权关键词命中 + 完整问题奖励"];
+filter [label="过滤弱候选与弱文档组\n关键词分数大于 0 / 文档组阈值 25%"];
+parent [label="文档内部排序\n按 parentId 去重", color="#BA0035", fillcolor="#FFF0F4", penwidth=2];
+round [label="跨文档轮询\nJaccard 大于 0.65 的片段不加入"];
+selected [label="最多 20 个候选\n进入上下文预算控制", fillcolor="#E7EEFE"];
+fused -> score; score -> filter; filter -> parent; parent -> round; round -> selected;
+
+}

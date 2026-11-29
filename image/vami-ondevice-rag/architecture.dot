@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="Vami · 本地 RAG 模块架构";
+input [label="PDF / Office / Markdown / TXT", fillcolor="#E7EEFE"];
+parser [label=":fileparser\n文档解析 · 标题路径 · OCR"];
+app [label=":app\nCompose UI · ViewModel · 流式交互"];
+core [label=":orchestrator\n父子切片 · 混合检索 · 上下文预算", color="#BA0035", fillcolor="#FFF0F4", penwidth=2];
+db [label=":database\nSQLite FTS · 向量 BLOB · 聊天记录", shape=cylinder];
+model [label=":gemma4\nGemma 4 E4B / EmbeddingGemma 2\nLiteRT-LM · GPU / CPU"];
+input -> parser; parser -> core; app -> core [dir=both]; core -> db [dir=both]; core -> model [dir=both];
+{rank=same; parser; app;} {rank=same; db; model;}
+
+}

@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="先比较向量，再按需加载正文";
+vectors [label="读取全部候选向量与切片 ID\n暂不读取正文", shape=cylinder];
+scan [label="归一化向量做点积\n相似度计算 O(N × D)"];
+heap [label="小顶堆选择 Top-30\n选择 O(N log K) / 额外堆空间 O(K)", color="#BA0035", penwidth=2, fillcolor="#FFF0F4"];
+ids [label="保留 Top-30 的切片 ID", fillcolor="#E7EEFE"];
+hydrate [label="按 ID 读取这 30 个候选的内容\n父正文 · 子正文 · 文件名 · 路径"];
+result [label="按相似度恢复顺序\n送入混合检索候选集"];
+vectors -> scan; scan -> heap; heap -> ids; ids -> hydrate; hydrate -> result;
+note [label="仍需读取全部候选向量\n减少的是未入选片段的正文读取", shape=note, fillcolor="#F0F2F7", fontsize=16];
+result -> note [style=invis];
+
+}

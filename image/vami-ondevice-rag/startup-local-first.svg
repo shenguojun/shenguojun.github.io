@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="746pt" height="530pt" viewBox="0.00 0.00 746.46 530.35" role="img" aria-label="本地模型优先与后台任务延后">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 505.15)">
+<title>G</title>
+<polygon fill="#f9f9ff" stroke="none" points="-25.2,25.2 -25.2,-505.15 721.26,-505.15 721.26,25.2 -25.2,25.2" />
+<text text-anchor="middle" x="135.12" y="-455.05" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="22.00" fill="#151c27">启动流程 · 本地模型优先</text>
+
+<g id="node1" class="node">
+<title>screen</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M349.81,-449.45C349.81,-449.45 180.13,-449.45 180.13,-449.45 174.13,-449.45 168.13,-443.45 168.13,-437.45 168.13,-437.45 168.13,-400.91 168.13,-400.91 168.13,-394.91 174.13,-388.91 180.13,-388.91 180.13,-388.91 349.81,-388.91 349.81,-388.91 355.81,-388.91 361.81,-394.91 361.81,-400.91 361.81,-400.91 361.81,-437.45 361.81,-437.45 361.81,-443.45 355.81,-449.45 349.81,-449.45" />
+<text text-anchor="middle" x="264.97" y="-420.83" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">启动页获得绘制机会</text>
+<text text-anchor="middle" x="264.97" y="-402.08" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">只发起一次启动</text>
+</g>
+
+<g id="node2" class="node">
+<title>local</title>
+<path fill="#fff0f4" stroke="#ba0035" stroke-width="2" d="M406.81,-356.91C406.81,-356.91 123.12,-356.91 123.12,-356.91 117.12,-356.91 111.13,-350.91 111.13,-344.91 111.13,-344.91 111.13,-308.37 111.13,-308.37 111.13,-302.37 117.13,-296.37 123.13,-296.37 123.13,-296.37 406.81,-296.37 406.81,-296.37 412.81,-296.37 418.81,-302.37 418.81,-308.37 418.81,-308.37 418.81,-344.91 418.81,-344.91 418.81,-350.91 412.81,-356.91 406.81,-356.91" />
+<text text-anchor="middle" x="264.97" y="-328.29" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">检查完整本地模型</text>
+<text text-anchor="middle" x="264.97" y="-309.54" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">上次成功 → 缓存信息 → 已知版本</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>screen-&gt;local</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M264.97,-388.62C264.97,-388.62 264.97,-366.57 264.97,-366.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="267.24,-366.57 264.97,-360.07 262.69,-366.57 267.24,-366.57" />
+</g>
+
+<g id="node3" class="node">
+<title>bundle</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M255.93,-264.37C255.93,-264.37 12,-264.37 12,-264.37 6,-264.37 0,-258.37 0,-252.37 0,-252.37 0,-197.08 0,-197.08 0,-191.08 6,-185.08 12,-185.08 12,-185.08 255.93,-185.08 255.93,-185.08 261.93,-185.08 267.93,-191.08 267.93,-197.08 267.93,-197.08 267.93,-252.37 267.93,-252.37 267.93,-258.37 261.93,-264.37 255.93,-264.37" />
+<text text-anchor="middle" x="133.97" y="-235.75" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">本地未命中时</text>
+<text text-anchor="middle" x="133.97" y="-217" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">尝试内置模型或远端下载</text>
+<text text-anchor="middle" x="133.97" y="-198.25" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">文件未就绪则提示下载 / 重试</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>local-&gt;bundle</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M189.53,-295.51C189.53,-295.51 189.53,-273.47 189.53,-273.47" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="191.8,-273.47 189.53,-266.97 187.25,-273.47 191.8,-273.47" />
+</g>
+
+<g id="node4" class="node">
+<title>init</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M490.81,-255C490.81,-255 303.12,-255 303.12,-255 297.12,-255 291.12,-249 291.12,-243 291.12,-243 291.12,-206.45 291.12,-206.45 291.12,-200.45 297.12,-194.45 303.12,-194.45 303.12,-194.45 490.81,-194.45 490.81,-194.45 496.81,-194.45 502.81,-200.45 502.81,-206.45 502.81,-206.45 502.81,-243 502.81,-243 502.81,-249 496.81,-255 490.81,-255" />
+<text text-anchor="middle" x="396.97" y="-226.38" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">在后台初始化主模型</text>
+<text text-anchor="middle" x="396.97" y="-207.62" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">本地命中时不等待网络</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>local-&gt;init</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M354.97,-295.51C354.97,-295.51 354.97,-264.09 354.97,-264.09" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="357.24,-264.09 354.97,-257.59 352.69,-264.09 357.24,-264.09" />
+</g>
+
+<g id="edge4" class="edge">
+<title>bundle-&gt;init</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" stroke-dasharray="5,2" d="M268.16,-225C268.16,-225 282.05,-225 282.05,-225" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="282.05,-227.28 288.55,-225 282.05,-222.73 282.05,-227.28" />
+</g>
+
+<g id="node5" class="node">
+<title>ready</title>
+<path fill="#e7eefe" stroke="#cdd3dd" stroke-width="1.2" d="M445.81,-153.08C445.81,-153.08 348.13,-153.08 348.13,-153.08 342.13,-153.08 336.13,-147.08 336.13,-141.08 336.13,-141.08 336.13,-104.54 336.13,-104.54 336.13,-98.54 342.13,-92.54 348.13,-92.54 348.13,-92.54 445.81,-92.54 445.81,-92.54 451.81,-92.54 457.81,-98.54 457.81,-104.54 457.81,-104.54 457.81,-141.08 457.81,-141.08 457.81,-147.08 451.81,-153.08 445.81,-153.08" />
+<text text-anchor="middle" x="396.97" y="-124.46" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">模型就绪</text>
+<text text-anchor="middle" x="396.97" y="-105.71" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">进入工作区</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>init-&gt;ready</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M396.97,-194.15C396.97,-194.15 396.97,-162.14 396.97,-162.14" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="399.24,-162.14 396.97,-155.64 394.69,-162.14 399.24,-162.14" />
+</g>
+
+<g id="node6" class="node">
+<title>refresh</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M342.81,-60.54C342.81,-60.54 173.13,-60.54 173.13,-60.54 167.13,-60.54 161.13,-54.54 161.13,-48.54 161.13,-48.54 161.13,-12 161.13,-12 161.13,-6 167.13,0 173.13,0 173.13,0 342.81,0 342.81,0 348.81,0 354.81,-6 354.81,-12 354.81,-12 354.81,-48.54 354.81,-48.54 354.81,-54.54 348.81,-60.54 342.81,-60.54" />
+<text text-anchor="middle" x="257.97" y="-31.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">后台更新远端元信息</text>
+<text text-anchor="middle" x="257.97" y="-13.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">不自动替换当前模型</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>ready-&gt;refresh</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M345.47,-92.25C345.47,-92.25 345.47,-69.57 345.47,-69.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="347.74,-69.57 345.47,-63.07 343.19,-69.57 347.74,-69.57" />
+</g>
+
+<g id="node7" class="node">
+<title>index</title>
+<path fill="white" stroke="#cdd3dd" stroke-width="1.2" d="M684.06,-60.54C684.06,-60.54 389.88,-60.54 389.88,-60.54 383.88,-60.54 377.88,-54.54 377.88,-48.54 377.88,-48.54 377.88,-12 377.88,-12 377.88,-6 383.88,0 389.88,0 389.88,0 684.06,0 684.06,0 690.06,0 696.06,-6 696.06,-12 696.06,-12 696.06,-48.54 696.06,-48.54 696.06,-54.54 690.06,-60.54 684.06,-60.54" />
+<text text-anchor="middle" x="536.97" y="-31.92" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">恢复待处理的向量化</text>
+<text text-anchor="middle" x="536.97" y="-13.17" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei',sans-serif" font-size="18.00" fill="#151c27">无待处理文档则不加载 embedding</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>ready-&gt;index</title>
+<path fill="none" stroke="#7f8a9d" stroke-width="1.5" d="M417.84,-92.25C417.84,-92.25 417.84,-69.57 417.84,-69.57" />
+<polygon fill="#7f8a9d" stroke="#7f8a9d" stroke-width="1.5" points="420.12,-69.57 417.84,-63.07 415.57,-69.57 420.12,-69.57" />
+</g>
+</g>
+</svg>

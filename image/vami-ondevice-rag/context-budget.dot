@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F9F9FF", pad="0.35", nodesep="0.32", ranksep="0.45", splines=ortho, fontname="Hiragino Sans GB", fontsize=22, fontcolor="#151C27", labelloc=t, labeljust=l];
+node [shape=box, style="rounded,filled", fillcolor="white", color="#CDD3DD", penwidth=1.2, fontname="Hiragino Sans GB", fontsize=18, fontcolor="#151C27", margin="0.22,0.16"];
+edge [color="#7F8A9D", penwidth=1.5, arrowsize=0.65];
+
+label="4096 token · 应用配置的上下文窗口";
+history [label="完整聊天记录\nUI 与数据库保留", shape=cylinder];
+compact [label="构造本次历史副本\n保留首轮与近期轮次 / 逐步淘汰中间轮次"];
+retrieved [label="相关父切片 + 兜底资料"];
+query [label="当前用户问题", fillcolor="#E7EEFE"];
+builder [label="历史 + 问题 + 资料的估算预算\n优先加入检索结果；超预算停止追加", color="#BA0035", penwidth=2, fillcolor="#FFF0F4"];
+prompt [label="本次 Prompt\n另留 1500 token 余量"];
+engine [label="LiteRT-LM 生成引擎\nmaxNumTokens = 4096", fillcolor="#E7EEFE"];
+history -> compact; compact -> builder; retrieved -> builder; query -> builder;
+builder -> prompt; prompt -> engine;
+{rank=same; compact; retrieved; query;}
+
+}

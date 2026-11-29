@@ -1,0 +1,1031 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
+  <head><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+ 
+
+
+  
+  <title>Vami实现详解|Android端侧RAG的设计与实现 - Lawrence&#39;s Blog</title>
+
+  <meta name="description" content="好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。
+市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。
+下面先来看一下应用的使用效果。
+
+
+文档导入与问答演示，经过剪辑并以约4倍速播放
+Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。">
+
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://shenguojun.github.io/#website",
+      "@type": "WebSite",
+      "name": "Lawrence's Blog",
+      "publisher": {
+        "@id": "https://shenguojun.github.io/#organization"
+      },
+      "url": "https://shenguojun.github.io/"
+    },
+    {
+      "@id": "https://shenguojun.github.io/#organization",
+      "@type": "Organization",
+      "name": null,
+      "url": "https://shenguojun.github.io/"
+    },
+    {
+      "@id": "https://shenguojun.github.io/post/vami-ondevice-rag/#breadcrumb",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://shenguojun.github.io/",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://shenguojun.github.io/post/",
+          "name": "Posts",
+          "position": 2
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://shenguojun.github.io/post/vami-ondevice-rag/",
+          "name": "Vami实现详解|Android端侧RAG的设计与实现",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "@id": "https://shenguojun.github.io/post/vami-ondevice-rag/#webpage",
+      "@type": "WebPage",
+      "breadcrumb": {
+        "@id": "https://shenguojun.github.io/post/vami-ondevice-rag/#breadcrumb"
+      },
+      "isPartOf": {
+        "@id": "https://shenguojun.github.io/#website"
+      },
+      "name": "Vami实现详解|Android端侧RAG的设计与实现",
+      "url": "https://shenguojun.github.io/post/vami-ondevice-rag/"
+    },
+    {
+      "@id": "https://shenguojun.github.io/post/vami-ondevice-rag/#article",
+      "@type": "Article",
+      "author": [],
+      "dateCreated": "2026-11-29T12:00:00+08:00",
+      "dateModified": "2026-11-29T12:00:00+08:00",
+      "datePublished": "2026-11-29T12:00:00+08:00",
+      "description": "好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。\n市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。\n下面先来看一下应用的使用效果。\n文档导入与问答演示，经过剪辑并以约4倍速播放 Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。\n",
+      "headline": "Vami实现详解|Android端侧RAG的设计与实现",
+      "image": "https://shenguojun.github.io/image/bugzongchai.png",
+      "inLanguage": "en",
+      "keywords": [
+        "Android",
+        "RAG",
+        "端侧AI",
+        "LiteRT-LM"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://shenguojun.github.io/post/vami-ondevice-rag/#webpage"
+      },
+      "publisher": {
+        "@id": "https://shenguojun.github.io/#organization"
+      },
+      "timeRequired": "PT9M",
+      "wordCount": 4202
+    }
+  ]
+}
+</script>
+<meta property="og:url" content="https://shenguojun.github.io/post/vami-ondevice-rag/">
+	<meta property="og:site_name" content="Lawrence&#39;s Blog">
+	<meta property="og:title" content="Vami实现详解|Android端侧RAG的设计与实现">
+	<meta property="og:description" content="好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。
+市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。
+下面先来看一下应用的使用效果。
+文档导入与问答演示，经过剪辑并以约4倍速播放 Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-11-29T12:00:00+08:00">
+		<meta property="article:modified_time" content="2026-11-29T12:00:00+08:00">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="RAG">
+		<meta property="article:tag" content="端侧AI">
+		<meta property="article:tag" content="LiteRT-LM">
+<link rel="canonical" href="https://shenguojun.github.io/post/vami-ondevice-rag/" />
+  <meta name="twitter:title" content="Vami实现详解|Android端侧RAG的设计与实现" />
+  <meta name="twitter:description" content="好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。
+市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。
+下面先来看一下应用的使用效果。
+
+
+文档导入与问答演示，经过剪辑并以约4倍速播放
+Vami的处理分为文档入库和问答检索两部分。下面主要 …">
+  <meta name="twitter:image" content="https://shenguojun.github.io/image/bugzongchai.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/image/bugzongchai.png' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.170.1">
+<link rel="alternate" href="/index.xml" type="application/rss+xml" title="Lawrence&#39;s Blog">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8&#43;LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="/css/beautifulhugo-a80ae261.min.013a5e9337759e19bd2eea9c70464cfca99977c5b2465c639747f91f2d169f27.css" integrity="sha256-ATpekzd1nhm9LuqccEZM/KmZd8WyRlxjl0f5Hy0Wnyc=" crossorigin="anonymous" />
+  
+<link rel="stylesheet" media="print" href="/css/print.min.83743dcf7d202ffad5106c6402ada89d7aa3ca6b19c23d0752af00d50d91b42a.css" integrity="sha256-g3Q9z30gL/rVEGxkAq2onXqjymsZwj0HUq8A1Q2RtCo=" crossorigin="anonymous" />
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" />
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM&#43;G04821K1qZao/4QLJbet1pP4tcF&#43;fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  
+<link rel="stylesheet" id="hljs-dark" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous">
+  <script>
+    
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var hljsDark = document.getElementById('hljs-dark');
+      if (hljsDark && (saved === 'dark' || saved === 'light')) {
+        hljsDark.media = (saved === 'dark') ? 'all' : 'not all';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei&#43;Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    
+    <a class="navbar-brand" href="/">Lawrence&#39;s Blog</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="Table of Contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of Contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Theme" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Auto (follows system)" data-tooltip-light="Light mode" data-tooltip-dark="Dark mode" title="Auto (follows system)">
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Blog" href="/">Blog</a>
+            </li>
+          
+        
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="About" href="/page/about/">About</a>
+            </li>
+          
+        
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/tags">Tags</a>
+            </li>
+          
+        
+
+          
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="Lawrence&#39;s Blog" href="/">
+              <img class="avatar-img" src="/image/bugzongchai.png" alt="Lawrence&#39;s Blog" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="post-heading text-center">
+              
+              
+                <h1>Vami实现详解|Android端侧RAG的设计与实现</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+     
+  
+  
+  
+    <i class="fas fa-calendar"></i>&nbsp;Posted on November 29, 2026
+    
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+    <i class="fas fa-clock"></i>&nbsp;9&nbsp;min
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+    <i class="fas fa-book"></i>&nbsp;4202&nbsp;words
+    
+  
+  
+    
+      &nbsp;|&nbsp;
+    
+  
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+
+          
+
+          
+          
+          <p>好久没有新开坑了，分享一下年中参加 Google Gemma 开发者大会时做的一个离线 RAG 应用 Vami。主要分享一下整体的处理流程，以及其中一些设计比较巧妙的点。</p>
+<p>市面上目前好用的离线 RAG 应用并不多，Vami 目前也没有开源。抛砖引玉，给大家献丑了。</p>
+<p>下面先来看一下应用的使用效果。</p>
+<p><img src="/image/vami-ondevice-rag/vami-demo.gif" alt="Vami本地文档导入与问答演示" loading="lazy">
+</p>
+<center>文档导入与问答演示，经过剪辑并以约4倍速播放</center>
+<p>Vami的处理分为文档入库和问答检索两部分。下面主要通过流程图和伪代码介绍实现，伪代码省略了日志、异常处理及部分工程细节。</p>
+<h2 id="整体架构与技术栈">整体架构与技术栈</h2>
+<p>模型准备完成后，解析、embedding、检索和回答均在本地完成；模型下载与元信息更新仍然需要网络。</p>
+<p>导入时，解析模块提取段落，检索模块切片后写入数据库；提问时，从数据库找出相关片段，再交给本地模型回答。界面只负责展示进度和结果，耗时任务放到后台，避免阻塞交互。</p>
+<p><img src="/image/vami-ondevice-rag/architecture.svg" alt="Vami模块架构与本地RAG数据流" loading="lazy">
+</p>
+<center>Vami整体架构</center>
+<table>
+	<thead>
+			<tr>
+					<th>环节</th>
+					<th>技术栈</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>界面与状态</td>
+					<td>Kotlin、Compose、Material 3、ViewModel、StateFlow</td>
+			</tr>
+			<tr>
+					<td>异步与调度</td>
+					<td>Coroutines、WorkManager、Hilt</td>
+			</tr>
+			<tr>
+					<td>回答与查询扩展</td>
+					<td>Gemma 4 E4B、LiteRT-LM 0.20.0，GPU／CPU</td>
+			</tr>
+			<tr>
+					<td>文本embedding</td>
+					<td>EmbeddingGemma 2 Text 270M、768维归一化向量</td>
+			</tr>
+			<tr>
+					<td>存储与检索</td>
+					<td>SQLite、FTS5／FTS4、BLOB向量、Kotlin相似度计算</td>
+			</tr>
+			<tr>
+					<td>文档解析</td>
+					<td>PDFBox Android、ML Kit中文OCR、XML Pull、Apache POI</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="文档入库先建立全文索引再补齐向量">文档入库：先建立全文索引，再补齐向量</h2>
+<p>文件导入后，先保存片段并建立全文索引，再通过后台任务把片段转换为向量。向量计算通常需要更多时间，分开处理以后，用户可以先用关键词查询，不必等待整份文档处理完成。</p>
+<p><img src="/image/vami-ondevice-rag/ingestion.svg" alt="全文索引先就绪与后台向量化流程" loading="lazy">
+</p>
+<center>分阶段索引构建</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function ingest(file, workspace):
+</span></span><span class="line"><span class="cl">    paragraphs = parse(file)             // 正文 + 标题路径 + 页码
+</span></span><span class="line"><span class="cl">    chunks = segment(paragraphs)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    transaction:
+</span></span><span class="line"><span class="cl">        docId = insertDocument(file, workspace)
+</span></span><span class="line"><span class="cl">        insertParentsAndChildren(docId, chunks)
+</span></span><span class="line"><span class="cl">        insertFTS(docId, chunks)
+</span></span><span class="line"><span class="cl">        setStatus(docId, FTS_READY)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    enqueueUniqueVectorizationWork(policy = KEEP)
+</span></span><span class="line"><span class="cl">    return docId                         // 此时已可参与全文检索
+</span></span></code></pre></div><h3 id="文档解析">文档解析</h3>
+<p>不同格式先由对应的解析器提取文字，统一整理为“正文、标题路径、页码”。PDF优先读取已有文字，文字不足时再尝试OCR，避免每页都做图片识别。保留章节信息，也能帮助后续判断一段话属于哪个主题。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function parse(file):
+</span></span><span class="line"><span class="cl">    switch file.type:
+</span></span><span class="line"><span class="cl">        DOCX: return pullXML(zipEntry(&#34;word/document.xml&#34;))
+</span></span><span class="line"><span class="cl">        PDF:
+</span></span><span class="line"><span class="cl">            for page in file:
+</span></span><span class="line"><span class="cl">                paragraphs = extractTextAndLayout(page)
+</span></span><span class="line"><span class="cl">                if textLength(paragraphs) &lt; 10:
+</span></span><span class="line"><span class="cl">                    paragraphs = tryChineseOCR(render(page))
+</span></span><span class="line"><span class="cl">                append(paragraphs)
+</span></span><span class="line"><span class="cl">        XLSX, XLS: return rowsWithSheetPath(file)
+</span></span><span class="line"><span class="cl">        DOC:       return parseWithPOI(file)
+</span></span><span class="line"><span class="cl">        MD, TXT:   return textWithHeadingPath(file)
+</span></span></code></pre></div><h3 id="父子切片">父子切片</h3>
+<p>先把正文分成约800字符的父片段，再拆出约200字符的子片段。检索时用较短的子片段定位，命中后取回父片段交给模型，兼顾匹配精度和上下文完整性。标题路径也写入子片段，使章节名称能够参与搜索。</p>
+<p><img src="/image/vami-ondevice-rag/parent-child.svg" alt="父子切片与父正文关联流程" loading="lazy">
+</p>
+<center>父子切片与检索流程</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function segment(paragraphs):
+</span></span><span class="line"><span class="cl">    merged = mergeByHeadingAndPage(paragraphs, targetChars = 800)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    for paragraph in merged:
+</span></span><span class="line"><span class="cl">        path = breadcrumb(filename, paragraph.headings)
+</span></span><span class="line"><span class="cl">        for parent in splitAtSentenceBoundary(paragraph, targetChars = 800):
+</span></span><span class="line"><span class="cl">            parentId = emitParent(parent, path)
+</span></span><span class="line"><span class="cl">            for child in splitAtSentenceBoundary(parent, targetChars = 200):
+</span></span><span class="line"><span class="cl">                content = path + &#34;\n&#34; + child
+</span></span><span class="line"><span class="cl">                emitChild(parentId, content, tokenizeCJK(content))
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">// 示例：索引文本包含“产品手册 &gt; 网络配置 &gt; 离线模式”及正文
+</span></span><span class="line"><span class="cl">// 查询命中child后，通过parentId读取完整父正文
+</span></span></code></pre></div><p>800和200是字符级目标，当前不使用重叠窗口。切分优先匹配句子边界，其次匹配空白，最后按长度切分。</p>
+<h2 id="混合检索关键词扩展词与向量">混合检索：关键词、扩展词与向量</h2>
+<p>一次提问分别通过原始关键词、模型补充的搜索词和向量查找片段。例如“蓝牙连不上”和“配对故障”用词不同，扩展词与向量有助于找到相关内容；型号、参数等信息则更适合关键词匹配。三路结果合并后再筛选，减少单一搜索方式的遗漏。</p>
+<p><img src="/image/vami-ondevice-rag/hybrid-search.svg" alt="三路召回、结果融合与上下文构建" loading="lazy">
+</p>
+<center>混合检索流程</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function retrieve(question, selectedDocs):
+</span></span><span class="line"><span class="cl">    docs = resolveReadyDocuments(selectedDocs)
+</span></span><span class="line"><span class="cl">    if docs.isEmpty(): return chatWithoutDocuments(question)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    intent, keywords = classifyAndExpand(question)
+</span></span><span class="line"><span class="cl">    if intent == CHITCHAT: return chatWithoutDocuments(question)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    exact = searchPhraseOrKeywords(tokenizeCJK(question))
+</span></span><span class="line"><span class="cl">    expanded = searchOR(sanitize(keywords))       // 扩展失败则为空
+</span></span><span class="line"><span class="cl">    semantic = []
+</span></span><span class="line"><span class="cl">    if hasStoredVectors(docs):
+</span></span><span class="line"><span class="cl">        semantic = vectorSearch(question, docs, topK = 30)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    candidates = RRF([exact, expanded, semantic])
+</span></span><span class="line"><span class="cl">    candidates = filterByDocuments(candidates, docs)
+</span></span><span class="line"><span class="cl">    return rerank(candidates, question, keywords, limit = 20)
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>处理</th>
+					<th>当前方式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>中文FTS</td>
+					<td>CJK字符插入空格；建索引与查询使用相同处理</td>
+			</tr>
+			<tr>
+					<td>原始问题</td>
+					<td>短语优先，未命中再进行关键词查询</td>
+			</tr>
+			<tr>
+					<td>查询扩展</td>
+					<td>本地模型输出3至8个词，保留限定条件</td>
+			</tr>
+			<tr>
+					<td>扩展开销</td>
+					<td>temperature = 0，最多64输出token，推理阶段5秒超时</td>
+			</tr>
+			<tr>
+					<td>缺少向量</td>
+					<td>保留两路全文检索</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="合并三路结果与去重">合并三路结果与去重</h3>
+<p>同一片段可能被多路检索命中。RRF按照片段在各列表中的名次累加分数，使多路都能找到的片段优先；随后再按关键词命中情况调整顺序，并去掉重复的父片段。最后从不同文档轮流选取，避免一篇长文档占满上下文。</p>
+<p><img src="/image/vami-ondevice-rag/reranking.svg" alt="RRF之后的重排与去重流程" loading="lazy">
+</p>
+<center>候选筛选与重排</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function RRF(rankedLists):
+</span></span><span class="line"><span class="cl">    scores = map(default = 0)
+</span></span><span class="line"><span class="cl">    for results in rankedLists:
+</span></span><span class="line"><span class="cl">        for rank, result in enumerate(results, start = 1):
+</span></span><span class="line"><span class="cl">            scores[result.childId] += 1 / (60 + rank)
+</span></span><span class="line"><span class="cl">    return resultsSortedBy(scores, descending = true)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">function rerank(results, question, keywords, limit):
+</span></span><span class="line"><span class="cl">    for result in results:
+</span></span><span class="line"><span class="cl">        result.keywordScore = weightedKeywordMatches(result, keywords)
+</span></span><span class="line"><span class="cl">        result.score = result.keywordScore
+</span></span><span class="line"><span class="cl">        if containsFullQuestion(result, question): result.score += 1000
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    removeCandidatesWhere(keywordScore == 0)
+</span></span><span class="line"><span class="cl">    groups = groupByDocument(results)
+</span></span><span class="line"><span class="cl">    keepGroupsWhere(maxKeywordScore &gt;= globalMaxKeywordScore * 0.25)
+</span></span><span class="line"><span class="cl">    groups = sortAndDeduplicateByParent(groups)
+</span></span><span class="line"><span class="cl">    return roundRobin(groups)
+</span></span><span class="line"><span class="cl">        .rejectIfCharJaccardWithSelectedAbove(0.65)
+</span></span><span class="line"><span class="cl">        .take(limit)
+</span></span></code></pre></div><p>当前FTS未显式按BM25排序，规则重排也未继续累加RRF分数；纯语义候选可能因关键词得分为零被过滤。这部分仍需通过检索评测调整。</p>
+<h2 id="向量检索先比较向量再按需加载正文">向量检索：先比较向量，再按需加载正文</h2>
+<p>先读取向量和切片ID，计算与问题的相似度，再为得分最高的30个片段读取正文和来源。例如有1万个候选时，参与比较的仍是1万个向量，但不必提前读取1万份正文，可以减少无用的文本读取和字符串内存开销。</p>
+<p><img src="/image/vami-ondevice-rag/late-materialization.svg" alt="先比较向量，再为Top-30按需加载正文" loading="lazy">
+</p>
+<center>先比较向量，再按需加载正文</center>
+<p>Top-K使用小顶堆维护：堆里最多保留30项，堆顶是其中分数最低的一项。新片段分数更高时才替换堆顶，避免将全部候选完整排序。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function vectorSearch(question, docs, topK):
+</span></span><span class="line"><span class="cl">    input = &#34;task: search result | query: &#34; + question
+</span></span><span class="line"><span class="cl">    queryVector = embed(input, normalize = true, dimensions = 768)
+</span></span><span class="line"><span class="cl">    heap = MinHeap(capacity = topK)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    vectors = loadVectorIdsAndEmbeddings(docs)   // 不读取正文
+</span></span><span class="line"><span class="cl">    for item in vectors:
+</span></span><span class="line"><span class="cl">        score = dot(queryVector, item.vector)   // 单位向量：点积=余弦
+</span></span><span class="line"><span class="cl">        if heap.size &lt; topK:
+</span></span><span class="line"><span class="cl">            heap.push(item.id, score)
+</span></span><span class="line"><span class="cl">        else if score &gt; heap.min.score:
+</span></span><span class="line"><span class="cl">            heap.replaceMin(item.id, score)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    ids = heap.idsByScoreDescending()
+</span></span><span class="line"><span class="cl">    return loadTextAndSources(ids).restoreOrder(ids)
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>优化</th>
+					<th>作用与范围</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>向量归一化</td>
+					<td>点积直接计算余弦相似度</td>
+			</tr>
+			<tr>
+					<td>四路累加</td>
+					<td>减少点积循环中的累加依赖链</td>
+			</tr>
+			<tr>
+					<td>Top-K小顶堆</td>
+					<td>选择阶段O(N log K)，额外堆空间O(K)</td>
+			</tr>
+			<tr>
+					<td>正文按需加载</td>
+					<td>仅Top-30读取父正文、子正文与来源</td>
+			</tr>
+			<tr>
+					<td>当前边界</td>
+					<td>仍加载全部候选向量，仍有O(ND)精确扫描成本</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="后台批量向量化">后台批量向量化</h3>
+<p>后台任务查询还没有向量的切片，每16个组成一批，计算完成后一起写入数据库。批量处理可以减少推理调用和数据库事务次数；任务中断后，根据已保存的向量继续处理，避免整份文档重新计算。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function vectorizePendingDocuments():
+</span></span><span class="line"><span class="cl">    if noPendingDocuments(): return
+</span></span><span class="line"><span class="cl">    if embeddingModelMissing():
+</span></span><span class="line"><span class="cl">        finishPendingWithFTSOnly()              // 查询仍检查实际向量记录
+</span></span><span class="line"><span class="cl">        return
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    initializeEmbeddingEngine()
+</span></span><span class="line"><span class="cl">    while doc = nextPendingDocument():
+</span></span><span class="line"><span class="cl">        pendingIds = childIdsWithoutVectors(doc)
+</span></span><span class="line"><span class="cl">        for batch in pendingIds.chunked(16):
+</span></span><span class="line"><span class="cl">            if stopped(): requestRetryAndExit()
+</span></span><span class="line"><span class="cl">            texts = loadChildTexts(batch)
+</span></span><span class="line"><span class="cl">            inputs = texts.map(text -&gt; &#34;title: &#34; + doc.title + &#34; | text: &#34; + text)
+</span></span><span class="line"><span class="cl">            vectors = embedBatch(inputs, normalize = true)
+</span></span><span class="line"><span class="cl">            transaction: saveVectorBLOBs(batch, vectors)
+</span></span><span class="line"><span class="cl">            updateProgress(doc)
+</span></span><span class="line"><span class="cl">        markDocumentReady(doc)
+</span></span></code></pre></div><p>768维Float32向量的原始数据大小为3072字节。写入复用<code>ByteBuffer</code>与<code>ContentValues</code>，减少临时对象；数据库启用WAL、约20 MiB页缓存和256 MiB mmap上限，改善读写与页面复用。</p>
+<h2 id="上下文构建控制资料与历史的总预算">上下文构建：控制资料与历史的总预算</h2>
+<p>模型一次能处理的内容有限，需要把当前问题、历史消息和检索片段放进同一份预算。历史过长时先淘汰部分旧轮次，再按相关顺序加入资料，减少超出窗口的情况。这个调整只影响本次发给模型的内容，用户仍然可以查看完整聊天记录。</p>
+<p><img src="/image/vami-ondevice-rag/context-budget.svg" alt="历史压缩与上下文预算控制" loading="lazy">
+</p>
+<center>上下文构建与历史压缩</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function buildPrompt(question, history, results, fallbackChunks):
+</span></span><span class="line"><span class="cl">    modelWindow = 4096                         // 应用配置
+</span></span><span class="line"><span class="cl">    contextBudget = modelWindow - 1500
+</span></span><span class="line"><span class="cl">    historyBudget = modelWindow - 1500 - 1100
+</span></span><span class="line"><span class="cl">    inputHistory = compactMiddle(history.copy(), historyBudget, question)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    usedTokens = estimate(inputHistory) + estimate(question)
+</span></span><span class="line"><span class="cl">    context = []
+</span></span><span class="line"><span class="cl">    for parent in uniqueParents(results):
+</span></span><span class="line"><span class="cl">        block = format(parent.filename, parent.path, parent.text)
+</span></span><span class="line"><span class="cl">        if usedTokens + estimate(block) &gt; contextBudget: break
+</span></span><span class="line"><span class="cl">        context.add(block)
+</span></span><span class="line"><span class="cl">        usedTokens += estimate(block)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    fillFallbackWithinBudget(context, fallbackChunks, usedTokens, contextBudget)
+</span></span><span class="line"><span class="cl">    return join(inputHistory, context, question)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">// 历史超预算时，依次尝试：
+</span></span><span class="line"><span class="cl">// 首轮+最近两轮 → 首轮+最近一轮 → 最近两轮 → 最近一轮 → 清空旧历史
+</span></span></code></pre></div><p>token使用中英文启发式估算，并非真实tokenizer；兜底片段也不等同于相关命中，需要保留输入余量和来源核对能力。</p>
+<h2 id="启动优化本地模型优先后台任务延后">启动优化：本地模型优先，后台任务延后</h2>
+<p>这次启动优化主要调整了三件事：本地模型先加载、联网检查延后、后台向量化避开初始化。启动页保持全屏展示，模型就绪后再进入工作区。</p>
+<h3 id="先使用本地模型再检查远端版本">先使用本地模型，再检查远端版本</h3>
+<p>之前没有内置模型时，会先请求远端信息，再判断是否能够使用本地文件。现在先按“上次成功加载的版本、缓存的远端版本信息、已知发布版本”的顺序检查本地模型。命中后直接初始化，网络慢或不可用都不会阻塞这条路径。</p>
+<p><img src="/image/vami-ondevice-rag/startup-local-first.svg" alt="本地模型优先与就绪后恢复后台任务" loading="lazy">
+</p>
+<center>先检查本地文件，模型就绪后再联网与恢复索引任务</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">afterFirstFrameOpportunity:
+</span></span><span class="line"><span class="cl">    startOnce()                              // 避免重复发起启动
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">function prepareModel():                     // 后台执行
+</span></span><span class="line"><span class="cl">    model = findCompleteLocalModel(
+</span></span><span class="line"><span class="cl">        order = [lastLoaded, latestMetadata, knownReleases]
+</span></span><span class="line"><span class="cl">    )
+</span></span><span class="line"><span class="cl">    if model == null and hasBundledModel():
+</span></span><span class="line"><span class="cl">        model = extractViaTempFileAndCheckSize()
+</span></span><span class="line"><span class="cl">    if model == null:
+</span></span><span class="line"><span class="cl">        return resolveRemoteOrShowDownload()  // 首次安装仍可能需要联网
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    initializeWithForegroundPriority(model)
+</span></span><span class="line"><span class="cl">    onSuccess:
+</span></span><span class="line"><span class="cl">        tryRememberLoadedModel(model)
+</span></span><span class="line"><span class="cl">        markReadyAndShowWorkspace()
+</span></span><span class="line"><span class="cl">        async: refreshRemoteMetadataOnly()    // 不自动替换正在使用的模型
+</span></span><span class="line"><span class="cl">        async: resumePendingVectorization()
+</span></span><span class="line"><span class="cl">    onFailure:
+</span></span><span class="line"><span class="cl">        showInitializationErrorAndRetry()
+</span></span></code></pre></div><p>本地检查使用合法元信息、安全路径和预期字节数，避免仅凭扩展名接受未下载完整的文件。内置模型先复制到临时文件，长度匹配后再改名；元信息保存失败也不阻止已可用模型启动。</p>
+<h3 id="让模型初始化优先使用gpu">让模型初始化优先使用GPU</h3>
+<p>启动页先获得一帧绘制机会，再发起模型准备。主模型初始化完成后，才主动恢复待处理的向量化任务；没有待处理文档时，Worker直接返回，避免无意义地加载embedding模型。对于已在运行的后台任务，统一协调GPU使用，在批次边界优先处理前台初始化。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function initializeForegroundModel(model):
+</span></span><span class="line"><span class="cl">    foregroundRequests += 1
+</span></span><span class="line"><span class="cl">    signalForegroundStarted()
+</span></span><span class="line"><span class="cl">    try:
+</span></span><span class="line"><span class="cl">        withGpuResourceLock: initialize(model)
+</span></span><span class="line"><span class="cl">    finally:
+</span></span><span class="line"><span class="cl">        foregroundRequests -= 1
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">function runEmbeddingBatch(batch):
+</span></span><span class="line"><span class="cl">    awaitFirstForegroundSignal(timeout = 2 seconds)
+</span></span><span class="line"><span class="cl">    acquireGpuWhenNoForegroundRequest()       // 获取锁后再次检查前台请求
+</span></span><span class="line"><span class="cl">    try: return compute(batch)
+</span></span><span class="line"><span class="cl">    finally: releaseGpuResource()
+</span></span></code></pre></div><p>正在执行的批次会先完成，下一批再让出资源；只有后台任务、没有Activity启动时，有限等待后仍可继续，避免向量化一直被挂起。</p>
+<h3 id="保留gpu缓存为实验路径设置回退">保留GPU缓存，为实验路径设置回退</h3>
+<p>标准GPU继续复用shader缓存，实验性GPU IR使用另一份缓存目录，默认关闭。启用后若IR初始化抛出异常，先回到标准GPU；标准GPU也失败时，再按自动模式的规则回退CPU，避免一次实验失败就放弃整个GPU后端。</p>
+<p><img src="/image/vami-ondevice-rag/startup-gpu-fallback.svg" alt="实验性GPU IR的异常回退与下次启动恢复" loading="lazy">
+</p>
+<center>IR异常先回退标准GPU；原生进程崩溃依靠下次启动避开实验路径</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function initializeGpu():
+</span></span><span class="line"><span class="cl">    if previousIrAttemptStillMarkedInFlight():
+</span></span><span class="line"><span class="cl">        blockIR()
+</span></span><span class="line"><span class="cl">        clearInFlightMarker()
+</span></span><span class="line"><span class="cl">    if not irEnabled or irBlocked:
+</span></span><span class="line"><span class="cl">        return standardGPU(cache = &#34;litert_lm_shaders&#34;)
+</span></span><span class="line"><span class="cl">    if not persistInFlightMarker():
+</span></span><span class="line"><span class="cl">        return standardGPU()
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    try:
+</span></span><span class="line"><span class="cl">        return experimentalIR(cache = &#34;litert_lm_shaders_ir&#34;)
+</span></span><span class="line"><span class="cl">    onCancellation: rethrow                   // 取消不视为IR兼容性失败
+</span></span><span class="line"><span class="cl">    onInitializationError:
+</span></span><span class="line"><span class="cl">        blockIR()
+</span></span><span class="line"><span class="cl">        return standardGPU()
+</span></span><span class="line"><span class="cl">    finally:
+</span></span><span class="line"><span class="cl">        clearInFlightMarker()
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">// 原生崩溃时finally无法执行：下次启动根据持久化标记跳过IR
+</span></span></code></pre></div><p>这个标记需要在调用原生初始化前同步写入。普通异常可以在本次启动回退；原生进程崩溃则只能在下次启动恢复。IR是否更快需要按设备对照测量，不能把启用实验开关直接当作性能收益。</p>
+<table>
+	<thead>
+			<tr>
+					<th>验证点</th>
+					<th>预期行为</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>本地已有完整模型，网络不可用</td>
+					<td>不等待网络，直接初始化</td>
+			</tr>
+			<tr>
+					<td>文件截断或元信息损坏</td>
+					<td>排除无效候选，尝试其他合法版本或下载／重试</td>
+			</tr>
+			<tr>
+					<td>前台初始化期间存在后台任务</td>
+					<td>后台在批次边界等待，前台结束后继续</td>
+			</tr>
+			<tr>
+					<td>IR初始化异常／上次尝试中断</td>
+					<td>回退或下次跳过IR，保留标准GPU路径</td>
+			</tr>
+			<tr>
+					<td>启动是否真正完成</td>
+					<td>检查模型就绪标记，并验证实际生成</td>
+			</tr>
+	</tbody>
+</table>
+<p>目前已分别记录本地模型定位和引擎初始化耗时，UI自动化也使用<code>model_ready</code>标记判断就绪。这里说明处理方式，不给出尚未对照测量的提速比例。</p>
+<h2 id="生成会话串行调用与中途停止">生成会话：串行调用与中途停止</h2>
+<p>查询扩展、聊天和洞察通过会话锁依次调用生成模型，避免会话冲突。用户停止回答时，同时取消底层推理并关闭会话，释放资源后再处理下一次请求。</p>
+<p><img src="/image/vami-ondevice-rag/model-scheduling.svg" alt="GPU启动协调与生成会话生命周期" loading="lazy">
+</p>
+<center>模型资源与会话管理</center>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function generate(prompt):
+</span></span><span class="line"><span class="cl">    withSessionMutex:
+</span></span><span class="line"><span class="cl">        session = createConversation()
+</span></span><span class="line"><span class="cl">        try:
+</span></span><span class="line"><span class="cl">            stream(session, prompt, onToken = updateUI)
+</span></span><span class="line"><span class="cl">            onStop: session.cancelProcess()
+</span></span><span class="line"><span class="cl">        finally:
+</span></span><span class="line"><span class="cl">            session.close()                    // 随后释放会话锁
+</span></span></code></pre></div><p>GPU协调主要覆盖前台初始化与embedding批次，尚未覆盖完整推理调度和温度反馈。后台向量化不要求联网，也没有设置充电、空闲约束。</p>
+<h2 id="后记">后记</h2>
+<p>目前主要通过分阶段索引、父子切片、多路检索、正文按需加载和上下文预算控制，实现本地文档问答。启动阶段则通过本地模型优先、后台任务延后与GPU回退减少不必要的等待。后续重点是检索评测、大文档分批处理，以及真实设备上的加载、首token和内存测量。</p>
+<h2 id="参考">参考</h2>
+<p>【1】<a href="https://developers.google.com/edge/litert-lm/overview">LiteRT-LM概览</a>与<a href="https://developers.google.com/edge/litert-lm/android">Android接入文档</a>。</p>
+<p>【2】<a href="https://developers.google.com/edge/litert-lm/models/gemma-4">LiteRT-LM中的Gemma 4</a>。</p>
+<p>【3】<a href="https://developers.google.com/edge/litert-lm/embedding_models">本地Embedding模型指南</a>与<a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2模型卡</a>。</p>
+<p>【4】<a href="https://www.sqlite.org/fts5.html">SQLite FTS5全文检索</a>。</p>
+          
+          
+
+          
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            
+              <a href="/tags/android/">Android</a>&nbsp;
+            
+              <a href="/tags/rag/">RAG</a>&nbsp;
+            
+              <a href="/tags/%E7%AB%AF%E4%BE%A7ai/">端侧AI</a>&nbsp;
+            
+              <a href="/tags/litert-lm/">LiteRT-LM</a>&nbsp;
+            
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=https%3a%2f%2fshenguojun.github.io%2fpost%2fvami-ondevice-rag%2f&amp;text=Vami%e5%ae%9e%e7%8e%b0%e8%af%a6%e8%a7%a3%7cAndroid%e7%ab%af%e4%be%a7RAG%e7%9a%84%e8%ae%be%e8%ae%a1%e4%b8%8e%e5%ae%9e%e7%8e%b0" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fshenguojun.github.io%2fpost%2fvami-ondevice-rag%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=https%3a%2f%2fshenguojun.github.io%2fpost%2fvami-ondevice-rag%2f&amp;title=Vami%e5%ae%9e%e7%8e%b0%e8%af%a6%e8%a7%a3%7cAndroid%e7%ab%af%e4%be%a7RAG%e7%9a%84%e8%ae%be%e8%ae%a1%e4%b8%8e%e5%ae%9e%e7%8e%b0" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2fshenguojun.github.io%2fpost%2fvami-ondevice-rag%2f&amp;title=Vami%e5%ae%9e%e7%8e%b0%e8%af%a6%e8%a7%a3%7cAndroid%e7%ab%af%e4%be%a7RAG%e7%9a%84%e8%ae%be%e8%ae%a1%e4%b8%8e%e5%ae%9e%e7%8e%b0" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2fshenguojun.github.io%2fpost%2fvami-ondevice-rag%2f&amp;description=Vami%e5%ae%9e%e7%8e%b0%e8%af%a6%e8%a7%a3%7cAndroid%e7%ab%af%e4%be%a7RAG%e7%9a%84%e8%ae%be%e8%ae%a1%e4%b8%8e%e5%ae%9e%e7%8e%b0" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=https%3a%2f%2fshenguojun.github.io%2fpost%2fvami-ondevice-rag%2f&amp;subject=Vami%e5%ae%9e%e7%8e%b0%e8%af%a6%e8%a7%a3%7cAndroid%e7%ab%af%e4%be%a7RAG%e7%9a%84%e8%ae%be%e8%ae%a1%e4%b8%8e%e5%ae%9e%e7%8e%b0" title="Share via email">
+          <i class="fas fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+              </div>
+            </section>
+        
+
+        
+      </article>
+
+      
+        
+          <a href="/post/tetris-native-overview/" class="nav-side-arrow nav-side-prev" title="Tetris Native揭秘|有道词典动态化运营引擎" aria-label="Previous Post: Tetris Native揭秘|有道词典动态化运营引擎">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="/post/tetris-native-overview/" data-bs-toggle="tooltip" data-bs-placement="top" title="Tetris Native揭秘|有道词典动态化运营引擎"><i class="fas fa-chevron-left"></i> Previous Post</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next"></li>
+          
+        </ul>
+      
+
+
+      
+      
+
+      
+
+      
+      
+      
+        
+      
+    </div>
+  </div>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start toc-panel" id="toc-panel" tabindex="-1" aria-labelledby="toc-title" data-toc-mode="headings">
+  <div class="offcanvas-header">
+    <span class="offcanvas-title toc-title" id="toc-title">Table of Contents</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close table of contents"></button>
+  </div>
+  <nav class="offcanvas-body toc-body"><nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#整体架构与技术栈">整体架构与技术栈</a></li>
+        <li><a href="#文档入库先建立全文索引再补齐向量">文档入库：先建立全文索引，再补齐向量</a>
+          <ul>
+            <li><a href="#文档解析">文档解析</a></li>
+            <li><a href="#父子切片">父子切片</a></li>
+          </ul>
+        </li>
+        <li><a href="#混合检索关键词扩展词与向量">混合检索：关键词、扩展词与向量</a>
+          <ul>
+            <li><a href="#合并三路结果与去重">合并三路结果与去重</a></li>
+          </ul>
+        </li>
+        <li><a href="#向量检索先比较向量再按需加载正文">向量检索：先比较向量，再按需加载正文</a>
+          <ul>
+            <li><a href="#后台批量向量化">后台批量向量化</a></li>
+          </ul>
+        </li>
+        <li><a href="#上下文构建控制资料与历史的总预算">上下文构建：控制资料与历史的总预算</a></li>
+        <li><a href="#启动优化本地模型优先后台任务延后">启动优化：本地模型优先，后台任务延后</a>
+          <ul>
+            <li><a href="#先使用本地模型再检查远端版本">先使用本地模型，再检查远端版本</a></li>
+            <li><a href="#让模型初始化优先使用gpu">让模型初始化优先使用GPU</a></li>
+            <li><a href="#保留gpu缓存为实验路径设置回退">保留GPU缓存，为实验路径设置回退</a></li>
+          </ul>
+        </li>
+        <li><a href="#生成会话串行调用与中途停止">生成会话：串行调用与中途停止</a></li>
+        <li><a href="#后记">后记</a></li>
+        <li><a href="#参考">参考</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></nav>
+</div>
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+          &copy;
+          
+            2026
+          
+
+          
+          
+            <a href="/">Lawrence&#39;s Blog</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          <a href="https://gohugo.io">Hugo v0.170.1</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+
+<script defer onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM&#43;D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
+<script> hljs.highlightAll(); </script>
+<script> document.querySelectorAll('pre.chroma').forEach(function (pre) { pre.style.padding = '0'; }); </script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6&#43;U&#43;Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script>
+
+
+
+<script src="/js/beautifulhugo-10976a71.min.103b7c957d9cbbee7fe2d76ce5fe36fbecfa66e9815897ee0fa6d2660f883964.js" integrity="sha256-EDt8lX2cu&#43;5/4tds5f42&#43;&#43;z6ZumBWJfuD6bSZg&#43;IOWQ=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

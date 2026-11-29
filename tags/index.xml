@@ -10,21 +10,42 @@
 		
 		
 		
-			<lastBuildDate>Thu, 01 Sep 2022 19:43:01 +0800</lastBuildDate>
+			<lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://shenguojun.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Android</title>
+				<link>https://shenguojun.github.io/tags/android/</link>
+				<pubDate>Sun, 29 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://shenguojun.github.io/tags/android/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>LiteRT-LM</title>
+				<link>https://shenguojun.github.io/tags/litert-lm/</link>
+				<pubDate>Sun, 29 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://shenguojun.github.io/tags/litert-lm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>RAG</title>
+				<link>https://shenguojun.github.io/tags/rag/</link>
+				<pubDate>Sun, 29 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://shenguojun.github.io/tags/rag/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>端侧AI</title>
+				<link>https://shenguojun.github.io/tags/%E7%AB%AF%E4%BE%A7ai/</link>
+				<pubDate>Sun, 29 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://shenguojun.github.io/tags/%E7%AB%AF%E4%BE%A7ai/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Flutter</title>
 				<link>https://shenguojun.github.io/tags/flutter/</link>
 				<pubDate>Thu, 01 Sep 2022 19:43:01 +0800</pubDate>
 				<guid>https://shenguojun.github.io/tags/flutter/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Android</title>
-				<link>https://shenguojun.github.io/tags/android/</link>
-				<pubDate>Mon, 08 Aug 2022 11:07:45 +0800</pubDate>
-				<guid>https://shenguojun.github.io/tags/android/</guid>
 				<description></description>
 			</item>
 	</channel>
